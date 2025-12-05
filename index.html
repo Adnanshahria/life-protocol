@@ -1,850 +1,739 @@
 <!DOCTYPE html>
-<html lang="bn" data-theme="cyberpunk">
+<html lang="bn" translate="no" class="notranslate">
 <head>
     <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>UNIFIED LIFE OS | Master Knowledge Vault</title>
-    <meta name="description" content="A massive, single-file knowledge base combining Atomic Habits, Deep Work, Stoicism, Dopamine Detox, and BD Focus Protocols.">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <meta name="google" content="notranslate">
+    <title>Life Protocol | Ultimate Edition</title>
+    <meta name="theme-color" content="#000000">
 
     <!-- FONTS -->
-    <link rel="preconnect" href="https://fonts.googleapis.com">
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Hind+Siliguri:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;700&family=Tiro+Bangla:ital@0;1&display=swap" rel="stylesheet">
-
-    <!-- ICONS & CHARTS -->
+    
+    <!-- LIBRARIES -->
     <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
     <script src="https://unpkg.com/lucide@latest"></script>
 
     <style>
-        /* ========================================
-        CORE VARIABLES & THEME ENGINE 
-        ========================================
-        */
+        /* =========================================
+           CORE VARIABLES (OLED Deep Void Theme)
+           ========================================= */
         :root {
             --bg-void: #000000;
-            --bg-depth: #050505;
-            --bg-surface: #0a0a0a;
-            --bg-panel: #111111;
-            --bg-highlight: #1a1a1a;
-
-            --text-primary: #e0e0e0;
+            --bg-panel: #050505;
+            --bg-card: #0a0a0a;
+            --bg-highlight: #111111;
+            
+            --text-primary: #e5e5e5;
             --text-secondary: #a3a3a3;
-            --text-tertiary: #525252;
+            --text-muted: #525252;
             --text-code: #00ff9d;
-
-            --accent-atomic: #10b981;    /* Emerald */
-            --accent-deep: #8b5cf6;      /* Violet */
-            --accent-stoic: #f59e0b;     /* Amber */
-            --accent-dopamine: #ef4444;  /* Red */
-            --accent-protocol: #3b82f6;  /* Blue */
-            --accent-void: #ffffff;
-
-            --border-dim: #262626;
-            --border-bright: #404040;
-
+            
+            --accent-main: #ffffff;
+            --accent-atomic: #10b981;  /* Green */
+            --accent-deep: #8b5cf6;    /* Violet */
+            --accent-stoic: #d97706;   /* Bronze */
+            --accent-dopamine: #ef4444;/* Red */
+            --accent-protocol: #3b82f6;/* Blue */
+            
+            --border: #1f1f1f;
             --font-main: 'Hind Siliguri', sans-serif;
             --font-serif: 'Tiro Bangla', serif;
             --font-mono: 'JetBrains Mono', monospace;
-
-            --ease-out: cubic-bezier(0.16, 1, 0.3, 1);
+            
+            --nav-width: 280px;
+            --header-height: 60px;
         }
 
-        /* RESET & BASE */
-        * { box-sizing: border-box; margin: 0; padding: 0; outline: none; }
-        ::-webkit-scrollbar { width: 6px; height: 6px; }
-        ::-webkit-scrollbar-track { background: var(--bg-void); }
-        ::-webkit-scrollbar-thumb { background: var(--border-bright); border-radius: 3px; }
-        ::-webkit-scrollbar-thumb:hover { background: var(--text-tertiary); }
-
+        * { box-sizing: border-box; margin: 0; padding: 0; outline: none; -webkit-tap-highlight-color: transparent; }
+        
         body {
             background-color: var(--bg-void);
             color: var(--text-primary);
             font-family: var(--font-main);
             font-size: 18px;
             line-height: 1.8;
-            height: 100vh;
             display: flex;
+            height: 100vh;
             overflow: hidden;
-            text-rendering: optimizeLegibility;
         }
 
-        /* ========================================
-        LAYOUT: SIDEBAR (COMMAND CENTER)
-        ========================================
-        */
+        /* =========================================
+           NAVIGATION & SIDEBAR
+           ========================================= */
+        .mobile-header {
+            display: none;
+            position: fixed; top: 0; left: 0; right: 0;
+            height: var(--header-height);
+            background: rgba(0,0,0,0.9);
+            backdrop-filter: blur(10px);
+            border-bottom: 1px solid var(--border);
+            z-index: 1000;
+            padding: 0 1.5rem;
+            align-items: center;
+            justify-content: space-between;
+        }
+
+        .menu-btn { background: none; border: none; color: var(--text-primary); cursor: pointer; }
+
         aside {
-            width: 320px;
-            background: var(--bg-depth);
-            border-right: 1px solid var(--border-dim);
+            width: var(--nav-width);
+            background: var(--bg-panel);
+            border-right: 1px solid var(--border);
             display: flex;
             flex-direction: column;
             flex-shrink: 0;
-            z-index: 100;
-            transition: transform 0.3s var(--ease-out);
+            z-index: 999;
+            transition: transform 0.3s cubic-bezier(0.4, 0, 0.2, 1);
         }
 
-        .brand-header {
-            padding: 2rem 1.5rem;
-            border-bottom: 1px solid var(--border-dim);
-            background: radial-gradient(circle at top right, rgba(255,255,255,0.03), transparent);
+        .brand-box {
+            height: 80px;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            padding: 0 1.5rem;
+            border-bottom: 1px solid var(--border);
+            background: linear-gradient(180deg, rgba(255,255,255,0.03) 0%, transparent 100%);
         }
-
-        .brand-logo {
+        
+        .brand-title {
             font-family: var(--font-mono);
             font-weight: 700;
-            font-size: 1.2rem;
-            letter-spacing: -0.5px;
+            letter-spacing: 1px;
             color: var(--text-primary);
             display: flex;
             align-items: center;
             gap: 10px;
         }
-
-        .brand-logo span { color: var(--accent-atomic); }
+        
+        .brand-ver { font-size: 0.7rem; color: var(--text-muted); margin-top: 4px; }
 
         .nav-scroller {
             flex: 1;
             overflow-y: auto;
             padding: 1.5rem;
+            scrollbar-width: thin;
+            scrollbar-color: var(--border) var(--bg-panel);
         }
 
-        .nav-category {
-            font-size: 0.75rem;
+        .nav-label {
+            font-size: 0.7rem;
             text-transform: uppercase;
             letter-spacing: 1.5px;
-            color: var(--text-tertiary);
-            margin: 2rem 0 1rem 0;
+            color: var(--text-muted);
+            margin: 1.5rem 0 0.8rem 0;
             font-weight: 700;
         }
-        .nav-category:first-child { margin-top: 0; }
 
         .nav-item {
             display: flex;
             align-items: center;
             gap: 12px;
-            padding: 12px;
+            padding: 12px 14px;
             margin-bottom: 4px;
             border-radius: 6px;
             color: var(--text-secondary);
             font-weight: 500;
             cursor: pointer;
-            transition: all 0.2s ease;
+            transition: all 0.2s;
             border: 1px solid transparent;
         }
 
-        .nav-item:hover {
-            background: var(--bg-highlight);
-            color: var(--text-primary);
-        }
-
+        .nav-item:hover { background: var(--bg-highlight); color: var(--text-primary); }
         .nav-item.active {
-            background: var(--bg-surface);
-            border-color: var(--border-dim);
+            background: var(--bg-card);
             color: var(--text-primary);
-            box-shadow: 0 4px 12px rgba(0,0,0,0.2);
-        }
-        
-        .nav-item.active::after {
-            content: '';
-            margin-left: auto;
-            width: 6px;
-            height: 6px;
-            border-radius: 50%;
-            background: currentColor;
-            box-shadow: 0 0 10px currentColor;
+            border: 1px solid var(--border);
+            box-shadow: 0 4px 12px rgba(0,0,0,0.3);
         }
 
-        /* Color Coding for Active States */
-        .nav-item[data-theme="atomic"].active { color: var(--accent-atomic); }
-        .nav-item[data-theme="deep"].active { color: var(--accent-deep); }
-        .nav-item[data-theme="stoic"].active { color: var(--accent-stoic); }
-        .nav-item[data-theme="dopamine"].active { color: var(--accent-dopamine); }
-        .nav-item[data-theme="protocol"].active { color: var(--accent-protocol); }
-
-        /* ========================================
-        LAYOUT: MAIN VIEWPORT
-        ========================================
-        */
+        /* =========================================
+           CONTENT ENGINE
+           ========================================= */
         main {
             flex: 1;
             position: relative;
-            overflow: hidden;
-            display: flex;
-            flex-direction: column;
-        }
-
-        .top-bar {
-            height: 60px;
-            border-bottom: 1px solid var(--border-dim);
-            display: flex;
-            align-items: center;
-            justify-content: space-between;
-            padding: 0 2rem;
-            background: rgba(0,0,0,0.8);
-            backdrop-filter: blur(10px);
-            z-index: 50;
-        }
-
-        .breadcrumbs {
-            font-family: var(--font-mono);
-            font-size: 0.8rem;
-            color: var(--text-tertiary);
-        }
-
-        .content-area {
-            flex: 1;
             overflow-y: auto;
-            padding: 0;
             scroll-behavior: smooth;
         }
 
-        .document-wrapper {
+        .doc-container {
             max-width: 900px;
             margin: 0 auto;
-            padding: 4rem 2rem 8rem 2rem;
+            padding: 4rem 2rem 10rem 2rem;
             display: none;
-            animation: fadeSlideUp 0.6s var(--ease-out);
+            animation: fadeIn 0.5s ease;
         }
-        .document-wrapper.active { display: block; }
-
-        @keyframes fadeSlideUp {
-            from { opacity: 0; transform: translateY(20px); }
-            to { opacity: 1; transform: translateY(0); }
-        }
-
-        /* ========================================
-        TYPOGRAPHY SYSTEM
-        ========================================
-        */
-        h1.doc-title {
-            font-size: 3rem;
-            line-height: 1.1;
-            font-weight: 700;
-            margin-bottom: 1.5rem;
-            color: var(--text-primary);
-            letter-spacing: -1px;
-        }
-
-        .meta-tag-row {
-            display: flex;
-            flex-wrap: wrap;
-            gap: 10px;
-            margin-bottom: 4rem;
-            font-family: var(--font-mono);
-            font-size: 0.75rem;
-        }
-
-        .tag {
-            padding: 4px 12px;
-            border: 1px solid var(--border-dim);
-            border-radius: 100px;
-            color: var(--text-secondary);
-            text-transform: uppercase;
-        }
-
-        h2 {
-            font-size: 1.8rem;
-            color: var(--text-primary);
-            margin-top: 4rem;
-            margin-bottom: 1.5rem;
-            padding-bottom: 1rem;
-            border-bottom: 1px solid var(--border-dim);
-            display: flex;
-            align-items: center;
-            gap: 10px;
-        }
-
-        h3 {
-            font-size: 1.4rem;
-            color: var(--text-primary);
-            margin-top: 2.5rem;
-            margin-bottom: 1rem;
-            font-weight: 600;
-        }
-
-        p {
-            margin-bottom: 1.5rem;
-            color: var(--text-secondary);
-            text-align: justify;
-        }
-
-        ul, ol {
-            margin-bottom: 2rem;
-            padding-left: 1.5rem;
-            color: var(--text-secondary);
-        }
-        li { margin-bottom: 0.8rem; }
+        .doc-container.active { display: block; }
         
-        strong { color: var(--text-primary); font-weight: 600; }
+        @keyframes fadeIn { from { opacity: 0; transform: translateY(10px); } to { opacity: 1; transform: translateY(0); } }
 
-        /* Quote Blocks */
-        blockquote {
-            background: var(--bg-panel);
-            border-left: 4px solid var(--border-bright);
+        /* TYPOGRAPHY */
+        h1.main-title {
+            font-size: 2.8rem;
+            line-height: 1.1;
+            margin-bottom: 1.5rem;
+            color: var(--text-primary);
+            font-weight: 700;
+            letter-spacing: -0.5px;
+        }
+
+        .badge-row { display: flex; gap: 8px; flex-wrap: wrap; margin-bottom: 4rem; font-family: var(--font-mono); font-size: 0.75rem; text-transform: uppercase; }
+        .badge { padding: 6px 12px; border: 1px solid var(--border); border-radius: 100px; color: var(--text-secondary); background: var(--bg-highlight); }
+
+        h2 { 
+            font-size: 2rem; margin: 4rem 0 2rem 0; padding-bottom: 0.5rem; border-bottom: 1px solid var(--border); color: var(--text-primary);
+            display: flex; align-items: center; gap: 10px;
+        }
+        
+        h3 { font-size: 1.5rem; margin: 2.5rem 0 1rem 0; color: var(--text-primary); font-weight: 600; }
+        h4 { font-size: 1.2rem; margin: 1.5rem 0 0.8rem 0; color: var(--text-secondary); font-weight: 600; }
+        
+        p { margin-bottom: 1.5rem; color: var(--text-secondary); text-align: justify; font-size: 1.05rem; }
+        ul, ol { margin-bottom: 2rem; padding-left: 1.5rem; color: var(--text-secondary); }
+        li { margin-bottom: 0.8rem; }
+
+        /* SPECIAL BLOCKS */
+        .verbatim {
+            background: var(--bg-card);
+            border-left: 3px solid var(--accent-main);
             padding: 2rem;
-            margin: 2.5rem 0;
+            margin: 3rem 0;
             font-family: var(--font-serif);
             font-size: 1.2rem;
             font-style: italic;
-            color: var(--text-primary);
+            line-height: 1.8;
+            color: #d4d4d8;
             position: relative;
         }
-        blockquote::before {
-            content: "“";
-            position: absolute;
-            top: -10px;
-            left: 10px;
-            font-size: 4rem;
-            color: var(--border-dim);
-            opacity: 0.5;
-        }
+        .verbatim::before { content: "“"; position: absolute; top: -10px; left: 10px; font-size: 4rem; opacity: 0.1; }
 
-        /* ========================================
-        INTERACTIVE COMPONENTS
-        ========================================
-        */
-        /* Tables */
-        .table-responsive {
-            overflow-x: auto;
-            margin: 2rem 0;
-            border: 1px solid var(--border-dim);
-            border-radius: 8px;
+        .data-table {
+            width: 100%; border-collapse: collapse; margin: 2rem 0; font-size: 0.95rem; background: var(--bg-card); border: 1px solid var(--border);
         }
-        table { width: 100%; border-collapse: collapse; min-width: 600px; }
-        th, td { padding: 1rem; border-bottom: 1px solid var(--border-dim); text-align: left; }
-        th { background: var(--bg-highlight); color: var(--text-primary); font-size: 0.85rem; text-transform: uppercase; letter-spacing: 1px; }
-        td { color: var(--text-secondary); font-size: 0.95rem; }
+        .table-wrap { overflow-x: auto; margin: 2rem 0; border-radius: 8px; border: 1px solid var(--border); }
+        .data-table th, .data-table td { padding: 1.2rem; border-bottom: 1px solid var(--border); text-align: left; }
+        .data-table th { background: var(--bg-highlight); color: var(--text-primary); font-weight: 600; text-transform: uppercase; font-size: 0.8rem; letter-spacing: 1px; }
+        .data-table tr:last-child td { border-bottom: none; }
 
-        /* Tools Grid */
-        .tools-grid {
-            display: grid;
-            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
-            gap: 2rem;
-            margin-top: 2rem;
-        }
-
-        .tool-card {
-            background: var(--bg-panel);
-            border: 1px solid var(--border-dim);
-            border-radius: 12px;
-            padding: 1.5rem;
-            transition: 0.3s;
-        }
-        .tool-card:hover { border-color: var(--text-tertiary); }
-
-        .tool-header {
-            display: flex;
-            justify-content: space-between;
-            align-items: center;
-            margin-bottom: 1.5rem;
-        }
-        .tool-title { font-weight: 700; color: var(--text-primary); }
-
-        /* Flashcard */
-        .flashcard-container {
-            perspective: 1000px;
-            height: 250px;
-            cursor: pointer;
-        }
-        .flashcard {
-            position: relative;
-            width: 100%;
-            height: 100%;
-            text-align: center;
-            transition: transform 0.6s;
-            transform-style: preserve-3d;
-            border-radius: 12px;
-            background: var(--bg-surface);
-            border: 1px solid var(--border-dim);
-        }
-        .flashcard.flipped { transform: rotateY(180deg); }
-        
-        .fc-face {
-            position: absolute;
-            width: 100%;
-            height: 100%;
-            backface-visibility: hidden;
-            display: flex;
-            flex-direction: column;
-            align-items: center;
-            justify-content: center;
-            padding: 2rem;
-        }
-        .fc-front { color: var(--accent-atomic); font-weight: 700; font-size: 1.2rem; }
-        .fc-back { transform: rotateY(180deg); color: var(--text-primary); font-size: 1rem; background: var(--bg-highlight); border-radius: 12px; }
-
-        /* Breathing Circle */
-        .breath-circle {
-            width: 150px;
-            height: 150px;
-            border-radius: 50%;
-            border: 4px solid var(--accent-protocol);
-            margin: 0 auto;
-            transform: scale(1);
-            opacity: 0.8;
-        }
-        .breath-anim {
-            animation: breathe 8s infinite ease-in-out;
-        }
-        @keyframes breathe {
-            0%, 100% { transform: scale(1); opacity: 0.5; }
-            50% { transform: scale(1.5); opacity: 1; border-color: var(--accent-atomic); }
-        }
-
-        /* Mobile Responsive */
+        /* RESPONSIVE */
         @media (max-width: 768px) {
-            aside { position: fixed; height: 100%; transform: translateX(-100%); }
+            .mobile-header { display: flex; }
+            aside { position: fixed; top: var(--header-height); left: 0; bottom: 0; width: 100%; transform: translateX(-100%); background: var(--bg-void); }
             aside.open { transform: translateX(0); }
-            .mobile-toggle { display: block; }
-            h1.doc-title { font-size: 2rem; }
+            main { padding-top: var(--header-height); }
+            .doc-container { padding: 2rem 1.2rem 6rem 1.2rem; }
+            h1.main-title { font-size: 2.2rem; }
         }
+
+        /* UTILS */
+        .overlay { position: fixed; top: 0; left: 0; right: 0; bottom: 0; background: rgba(0,0,0,0.8); z-index: 998; display: none; opacity: 0; transition: opacity 0.3s; }
+        .overlay.active { display: block; opacity: 1; }
+        .progress-bar { position: fixed; top: 0; left: 0; height: 3px; background: var(--accent-main); z-index: 1001; transition: width 0.1s; }
+
+        /* TOOLS */
+        .tool-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 1.5rem; margin-top: 2rem; }
+        .tool-card { background: var(--bg-card); padding: 1.5rem; border: 1px solid var(--border); border-radius: 8px; }
+        .flashcard {
+            height: 220px; border: 1px solid var(--border); display: flex; align-items: center; justify-content: center;
+            text-align: center; cursor: pointer; padding: 1.5rem; border-radius: 8px; background: var(--bg-highlight); transition: 0.3s;
+        }
+        .flashcard:hover { border-color: var(--text-secondary); }
     </style>
 </head>
 <body>
 
-    <!-- 
-    ========================================
-    SIDEBAR NAVIGATION
-    ======================================== 
-    -->
-    <aside id="sidebar">
-        <div class="brand-header">
-            <div class="brand-logo">
-                <i data-lucide="cpu"></i> UNIFIED <span>LIFE OS</span>
-            </div>
-            <div style="font-size: 0.75rem; color: var(--text-tertiary); margin-top: 5px;">v3.0.1 | Master Vault</div>
-        </div>
+    <!-- PROGRESS BAR -->
+    <div class="progress-bar" id="progressBar" style="width: 0%"></div>
 
-        <div class="nav-scroller">
-            
-            <div class="nav-category">Core Modules</div>
-            
-            <div class="nav-item active" onclick="loadDoc('dashboard')" data-theme="protocol">
-                <i data-lucide="layout-dashboard" size="18"></i> ইউনিফাইড ড্যাশবোর্ড
+    <!-- MOBILE HEADER -->
+    <div class="mobile-header">
+        <div style="font-family:var(--font-mono); font-weight:700; color:var(--text-primary); letter-spacing:1px;">LIFE PROTOCOL</div>
+        <button class="menu-btn" onclick="toggleMenu()">
+            <i data-lucide="menu"></i>
+        </button>
+    </div>
+
+    <!-- SIDEBAR -->
+    <div class="overlay" id="overlay" onclick="closeMenu()"></div>
+    <aside id="sidebar">
+        <div class="brand-box desktop-only">
+            <div class="brand-title">
+                <i data-lucide="shield-check" style="color:var(--accent-stoic)"></i> LIFE PROTOCOL
             </div>
+            <div class="brand-ver">v6.0 | Omnibus Edition</div>
+        </div>
+        
+        <div class="nav-scroller">
+            <div class="nav-label">Core Protocols</div>
             
-            <div class="nav-item" onclick="loadDoc('atomic')" data-theme="atomic">
+            <div class="nav-item active" onclick="loadSection('dashboard')">
+                <i data-lucide="layout-grid" size="18"></i> ইউনিফাইড ফ্রেমওয়ার্ক
+            </div>
+            <div class="nav-item" onclick="loadSection('atomic')">
                 <i data-lucide="zap" size="18"></i> অ্যাটমিক হ্যাবিটস
             </div>
-            
-            <div class="nav-item" onclick="loadDoc('deepwork')" data-theme="deep">
+            <div class="nav-item" onclick="loadSection('deepwork')">
                 <i data-lucide="brain-circuit" size="18"></i> ডিপ ওয়ার্ক
             </div>
-            
-            <div class="nav-item" onclick="loadDoc('stoic')" data-theme="stoic">
-                <i data-lucide="pillar" size="18"></i> ডেইলি স্টোয়িক
+            <!-- FIXED: Daily Stoic with Icon -->
+            <div class="nav-item" onclick="loadSection('stoic')">
+                <i data-lucide="columns" size="18"></i> ডেইলি স্টোয়িক
+            </div>
+            <div class="nav-item" onclick="loadSection('dopamine')">
+                <i data-lucide="activity" size="18"></i> ডোপামিন ডিটক্স
+            </div>
+            <div class="nav-item" onclick="loadSection('protocol')">
+                <i data-lucide="map" size="18"></i> বিডি ফোকাস প্রোটোকল
             </div>
             
-            <div class="nav-item" onclick="loadDoc('dopamine')" data-theme="dopamine">
-                <i data-lucide="flask-conical" size="18"></i> ডোপামিন ডিটক্স
-            </div>
-            
-            <div class="nav-item" onclick="loadDoc('focus_bd')" data-theme="protocol">
-                <i data-lucide="map-pin" size="18"></i> বিডি ফোকাস প্রোটোকল
-            </div>
-
-            <div class="nav-category">Interactive Tools</div>
-            
-            <div class="nav-item" onclick="loadDoc('tools')" data-theme="atomic">
-                <i data-lucide="wrench" size="18"></i> অ্যাক্টিভ টুলকিট
-            </div>
-
-            <div class="nav-category">System</div>
-            <div class="nav-item" onclick="window.print()">
-                <i data-lucide="printer" size="18"></i> প্রিন্ট ডকুমেন্ট
+            <div class="nav-label">Execution</div>
+            <div class="nav-item" onclick="loadSection('tools')">
+                <i data-lucide="wrench" size="18"></i> টুলস ও ট্র্যাকার
             </div>
         </div>
     </aside>
 
-    <!-- 
-    ========================================
-    MAIN CONTENT AREA
-    ======================================== 
-    -->
-    <main>
-        <div class="top-bar">
-            <div class="breadcrumbs" id="breadcrumb">Home / Dashboard</div>
-            <div style="display: flex; gap: 10px;">
-                <button onclick="toggleTheme()" style="background:none; border:none; color:var(--text-secondary); cursor:pointer;"><i data-lucide="moon"></i></button>
+    <!-- MAIN CONTENT -->
+    <main onscroll="updateProgress()">
+        
+        <!-- DOC 1: UNIFIED FRAMEWORK -->
+        <div id="dashboard" class="doc-container active">
+            <h1 class="main-title">ইউনিফাইড নলেজ সিন্থেসিস প্রোটোকল: মাল্টি-ইয়ার লাইফস্টাইল ফ্রেমওয়ার্ক</h1>
+            <div class="badge-row">
+                <span class="badge">Type: Strategic Blueprint</span>
+                <span class="badge">Source: Knowledge Fusion</span>
+                <span class="badge" style="border-color:var(--accent-protocol); color:var(--accent-protocol);">MASTER FILE</span>
+            </div>
+
+            <div class="verbatim">
+                "এই প্রতিবেদনটি কোনো সাধারণ সারসংক্ষেপ বা বইয়ের পর্যালোচনা নয়; এটি একটি 'লাইফ-অপারেটিং সিস্টেম' (Life-Operating System) নির্মাণের একটি বৈজ্ঞানিক, দার্শনিক এবং কৌশলগত দলিল।"
+            </div>
+
+            <h2>১. ভূমিকা (Introduction)</h2>
+            <p>আমাদের উদ্দেশ্য হলো পাঁচটি ভিন্ন ভিন্ন অথচ অত্যন্ত শক্তিশালী জ্ঞানের উৎসকে—জেমস ক্লিয়ারের <strong>অ্যাটমিক হ্যাবিটস</strong>, ক্যাল নিউপোর্টের <strong>ডিপ ওয়ার্ক</strong>, রায়ান হলিডে ও স্টিফেন হ্যান্সেলম্যানের <strong>দ্য ডেইলি স্টোয়িক</strong>, থিবো মউরিসের <strong>ডোপামিন ডিটক্স</strong>, এবং আপনার নিজের লেখা <strong>ডিপ ফোকাস প্রোটোকল</strong>—একত্রিত করে একটি সুসংহত, বাস্তবায়নযোগ্য এবং দীর্ঘমেয়াদী জীবনকাঠামো তৈরি করা।</p>
+            <p>আধুনিক যুগে মানুষের মনোযোগ বা অ্যাটেনশন স্প্যান আশঙ্কাজনকভাবে কমে গেছে। তথ্যের অবাধ প্রবাহ, সোশ্যাল মিডিয়ার অ্যালগরিদম এবং তাৎক্ষণিক সুখের (Instant Gratification) প্রলোভন মানুষের জ্ঞানীয় সক্ষমতাকে (Cognitive Ability) ধংস করে দিচ্ছে। এই পরিস্থিতিতে, একটি সাধারণ রুটিন যথেষ্ট নয়; প্রয়োজন একটি 'মেটা-ফ্রেমওয়ার্ক' বা মহাকাঠামো, যা নিউরোসায়েন্স, আচরণগত মনোবিজ্ঞান এবং প্রাচীন দর্শনের ভিত্তির ওপর প্রতিষ্ঠিত।</p>
+
+            <h2>পর্ব ক: উৎস-ভিত্তিক জ্ঞান মানচিত্র</h2>
+            <h3>১. সোর্স আলফা: অ্যাটমিক হ্যাবিটস</h3>
+            <p><strong>মূল দর্শন:</strong> বিশাল কোনো পরিবর্তনের পরিবর্তে ক্ষুদ্র ক্ষুদ্র, ১% উন্নতির ক্রমযোজন (Compound Interest of Self-Improvement) দীর্ঘমেয়াদে অসাধারণ ফলাফল বয়ে আনে। মানুষের জীবন তার অভ্যাসের সমষ্টি।</p>
+            <ul>
+                <li><strong>ক্ষুদ্র উন্নতির চক্রবৃদ্ধি হার:</strong> প্রতিদিন মাত্র ১% উন্নতি হলে বছর শেষে তা ৩৭ গুণ (৩৭.৭৮ গুণ) বেশি শক্তিশালী ফলাফলে পরিণত হয়। বিপরীতভাবে, প্রতিদিন ১% অবনতি হলে তা শূন্যের কোঠায় নেমে আসে।</li>
+                <li><strong>ফলাফল বনাম পরিচয়:</strong> অভ্যাস পরিবর্তনের তিনটি স্তর রয়েছে—ফলাফল পরিবর্তন, প্রক্রিয়া পরিবর্তন এবং পরিচয় পরিবর্তন। দীর্ঘমেয়াদী পরিবর্তনের জন্য 'আইডেন্টিটি শিফট' অপরিহার্য। "আমি বই পড়তে চাই" না বলে বলা উচিত "আমি একজন পাঠক"।</li>
+                <li><strong>হ্যাবিট লুপের সাইকোলজি:</strong> প্রতিটি অভ্যাসের চারটি ধাপ রয়েছে—কিউ (Cue), ক্রেভিং (Craving), রেসপন্স (Response), এবং রিওয়ার্ড (Reward)।</li>
+                <li><strong>হ্যাবিট স্ট্যাকিং:</strong> এটি একটি শক্তিশালী কৌশল যেখানে একটি বিদ্যমান অভ্যাসের সাথে একটি নতুন অভ্যাস জুড়ে দেওয়া হয়। সূত্র: "After [Current Habit], I will [New Habit]"। যেমন: "চা খাওয়ার পর, আমি ১ মিনিট মেডিটেশন করব"।</li>
+            </ul>
+
+            <h3>২. সোর্স বিটা: ডিপ ওয়ার্ক</h3>
+            <p><strong>মূল দর্শন:</strong> একবিংশ শতাব্দীর অর্থনীতিতে, যেখানে মনোযোগ বিক্ষিপ্ত হওয়াটাই স্বাভাবিক, সেখানে একাগ্র চিত্তে কঠিন কাজ করার ক্ষমতা বা 'ডিপ ওয়ার্ক' হলো একটি সুপারপাওয়ার। এটি মূল্যবান, বিরল এবং অর্থবহ।</p>
+            <ul>
+                <li><strong>ডিপ ওয়ার্ক বনাম শ্যালো ওয়ার্ক:</strong> ডিপ ওয়ার্ক হলো জ্ঞানীয়ভাবে চ্যালেঞ্জিং কাজ যা একাগ্র চিত্তে করা হয়। শ্যালো ওয়ার্ক হলো লজিস্টিক্যাল স্টাইল কাজ (যেমন ইমেইল চেক, মিটিং) যা গভীর মনোযোগ দাবি করে না।</li>
+                <li><strong>মনোযোগের অবশিষ্টাংশ (Attention Residue):</strong> সোফি লেরয়ের গবেষণা অনুযায়ী, যখন আমরা কাজ 'A' থেকে কাজ 'B'-তে শিফট করি, তখন আমাদের মনোযোগ সম্পূর্ণভাবে স্থানান্তরিত হয় না। মনোযোগের একটি অংশ আগের কাজের ওপর থেকে যায়।</li>
+                <li><strong>নিউরোসায়েন্স অফ ফোকাস - মায়েলিনেশন:</strong> গভীর মনোযোগের ফলে মস্তিষ্কের নিউরনে পরিবর্তন আসে। নির্দিষ্ট সার্কিট বারবার ফায়ার করলে অলিগোডেন্ড্রোসাইট কোষগুলো নিউরনের অ্যাক্সনের চারপাশে মায়েলিনের সাদা স্তর তৈরি করে।</li>
+            </ul>
+
+            <h3>৩. সোর্স গামা: দ্য ডেইলি স্টোয়িক</h3>
+            <p><strong>মূল দর্শন:</strong> সুখ বাইরের ঘটনার ওপর নির্ভর করে না, বরং সেই ঘটনার প্রতি আমাদের প্রতিক্রিয়া এবং বিচারের ওপর নির্ভর করে। যুক্তি (Reason), আত্মসংযম (Self-control) এবং বর্তমান মুহূর্তের সচেতনতা হলো প্রশান্তির চাবিকাঠি।</p>
+            <ul>
+                <li><strong>নিয়ন্ত্রণের বিভাজন (Dichotomy of Control):</strong> কিছু জিনিস আমাদের নিয়ন্ত্রণে (আমাদের বিচার, আবেগ, কাজ), আর কিছু জিনিস আমাদের নিয়ন্ত্রণে নয় (অন্যের আচরণ, আবহাওয়া)।</li>
+                <li><strong>আমোর ফাতি (Amor Fati):</strong> ভাগ্যকে কেবল মেনে নেওয়া নয়, তাকে ভালোবাসা। আগুনের মধ্যে যেমন সবকিছু জ্বালানি হয়ে যায়, তেমনি জীবনের প্রতিটি ঘটনাকে উন্নতির জ্বালানি হিসেবে ব্যবহার করা।</li>
+            </ul>
+
+            <h2>পর্ব খ: ইউনিফাইড মেটা-ফ্রেমওয়ার্ক</h2>
+            <h3>১. মূল জীবন দর্শন: The Monk-Warrior-Scholar Algorithm</h3>
+            <p>আপনার জীবন হবে একজন সন্ন্যাসীর মতো সুশৃঙ্খল এবং সংযত (Disciplined & Detached), একজন যোদ্ধার মতো কর্মঠ এবং অদম্য (Relentless Execution), এবং একজন পন্ডিতের মতো জ্ঞানপিপাসু ও গভীর (Deep Learner)। এই দর্শনের ভিত্তি হলো: <strong>"Eudaimonia through Deep Action"</strong> — গভীর, অর্থবহ এবং ফোকাসড কাজের মাধ্যমে আত্মিক প্রশান্তি ও উৎকর্ষ সাধন।</p>
+
+            <h3>২. গাইডিং লজ (১২টি সমন্বিত সূত্র)</h3>
+            <ol>
+                <li><strong>The Law of Bio-Rhythm:</strong> প্রকৃতির ঘড়ি (সার্কাডিয়ান রিদম) এবং ধর্মীয় ঘড়ি (নামাজের ওয়াক্ত) অনুযায়ী দিনের কাজ সাজাতে হবে। ভোর ৪টা থেকে দিন শুরু হবে।</li>
+                <li><strong>The Law of Essentialism:</strong> যা কিছু লক্ষ্য অর্জনে সহায়ক নয়, তা নির্মমভাবে বর্জন করতে হবে।</li>
+                <li><strong>The Law of 1% Compounding:</strong> একদিনে বিপ্লব নয়, প্রতিদিন ছোট ছোট নিখুঁত পদক্ষেপ নিতে হবে।</li>
+                <li><strong>The Law of Dopamine Control:</strong> কাজ শেষ না হওয়া পর্যন্ত কোনো সস্তা বিনোদন (সোশ্যাল মিডিয়া/সুগার) গ্রহণ করা যাবে না।</li>
+                <li><strong>The Law of Inner Citadel:</strong> বাইরের কোলাহল, ব্যর্থতা বা অন্যের আচরণ যেন ভেতরের প্রশান্তি নষ্ট করতে না পারে।</li>
+                <li><strong>The Law of Deep Work:</strong> দিনের সেরা সময়টি (৪-৬ ঘণ্টা) গভীর মনোযোগে ব্যয় করতে হবে।</li>
+                <li><strong>The Law of Active Recovery:</strong> বিশ্রাম মানে সোশ্যাল মিডিয়া স্ক্রল করা নয়; বিশ্রাম হলো ঘুম, ন্যাপ, নামাজ বা হাঁটা।</li>
+                <li><strong>The Law of Identity:</strong> "আমি চেষ্টা করছি" নয়, "আমি এমনই"। নিজের পরিচয়কে লক্ষ্যের সাথে এক করে ফেলা।</li>
+                <li><strong>The Law of Amor Fati:</strong> প্রতিটি বাধাকে নিজের ধৈর্য পরীক্ষার সুযোগ হিসেবে দেখা এবং ভালোবাসা।</li>
+                <li><strong>The Law of Friction:</strong> খারাপ অভ্যাসের পথে বাধা (Friction) সৃষ্টি করা এবং ভালো অভ্যাসের পথ মসৃণ করা।</li>
+                <li><strong>The Law of Mammalian Reflex:</strong> স্ট্রেস কমাতে এবং ফোকাস বাড়াতে ঠান্ডা পানি দিয়ে ওযু বা মুখ ধোয়ার ফিজিওলজিক্যাল হ্যাক ব্যবহার করা।</li>
+                <li><strong>The Law of Memento Mori:</strong> সময় সীমিত এবং মৃত্যু নিশ্চিত। তাই প্রতিটি মুহূর্তকে ইবাদত বা গভীর কাজে লাগাতে হবে।</li>
+            </ol>
+
+            <h3>৩. আর্দশ দৈনিক শিডিউল (BD Context Implementation)</h3>
+            <div class="table-wrap">
+                <table class="data-table">
+                    <thead>
+                        <tr>
+                            <th>সময়</th>
+                            <th>অ্যাক্টিভিটি</th>
+                            <th>প্রোটোকল/সোর্স</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <td>০৪:০০ - ০৪:৩০</td>
+                            <td>ঘুম থেকে ওঠা, ওযু (কোল্ড ওয়াটার ফেস/ডাইভিং রিফ্লেক্স), তাহাজ্জুদ ও ফজর।</td>
+                            <td>Deep Focus (Wudu/Tahajjud), Stoic</td>
+                        </tr>
+                        <tr>
+                            <td>০৪:৩০ - ০৪:৪৫</td>
+                            <td>সকালের রিচুয়াল: পানি পান, স্টোয়িক জার্নালিং (নেগেটিভ ভিজ্যুয়ালাইজেশন)।</td>
+                            <td>Atomic Habits (Ritual)</td>
+                        </tr>
+                        <tr>
+                            <td>০৪:৪৫ - ০৬:১৫</td>
+                            <td>ডিপ ওয়ার্ক ব্লক ১: সবচেয়ে কঠিন বিষয়টি পড়া বা কাজ করা।</td>
+                            <td>Deep Work (Eat the Frog), Alpha Waves</td>
+                        </tr>
+                        <tr>
+                            <td>০৬:১৫ - ০৬:৩০</td>
+                            <td>বিরতি: হালকা স্ট্রেচিং, বারান্দায় দাঁড়ানো (সূর্যালোক)।</td>
+                            <td>Huberman (Circadian reset)</td>
+                        </tr>
+                        <tr>
+                            <td>০৬:৩০ - ০৮:০০</td>
+                            <td>ডিপ ওয়ার্ক ব্লক ২: দ্বিতীয় কঠিন বিষয় বা প্র্যাকটিস।</td>
+                            <td>Bimodal Strategy</td>
+                        </tr>
+                        <tr>
+                            <td>০১:০০ - ০২:০০</td>
+                            <td>যোহর নামাজ, দুপুরের খাবার (ভাত কম, সবজি ও প্রোটিন বেশি)।</td>
+                            <td>Deep Focus (Low GI Diet)</td>
+                        </tr>
+                        <tr>
+                            <td>০২:০০ - ০২:৩০</td>
+                            <td>কাইলুলাহ/পাওয়ার ন্যাপ (২০ মিনিট)।</td>
+                            <td>Sunnah/Neuroscience</td>
+                        </tr>
+                        <tr>
+                            <td>০৬:৩০ - ০৮:০০</td>
+                            <td>ডিপ ওয়ার্ক ব্লক ৫: রিভিশন বা দিনের পড়া ঝালাই করা।</td>
+                            <td>Active Recall / SRS</td>
+                        </tr>
+                        <tr>
+                            <td>০৯:০০ - ০৯:৩০</td>
+                            <td>দিনের পর্যালোচনা (Stoic Evening Reflection)।</td>
+                            <td>Daily Stoic</td>
+                        </tr>
+                        <tr>
+                            <td>১০:০০</td>
+                            <td>লাইট অফ, ঘুম। (মেলাটোনিন নিঃসরণ ও মেমোরি কনসলিডেশন)।</td>
+                            <td>Recovery</td>
+                        </tr>
+                    </tbody>
+                </table>
             </div>
         </div>
 
-        <div class="content-area">
+        <!-- DOC 2: ATOMIC HABITS -->
+        <div id="atomic" class="doc-container">
+            <h1 class="main-title" style="color:var(--accent-atomic)">অ্যাটমিক হ্যাবিটস: মানব আচরণের মনস্তাত্ত্বিক কাঠামো</h1>
+            <div class="badge-row">
+                <span class="badge">Source: James Clear</span>
+                <span class="badge">Behavioral Psychology</span>
+            </div>
+
+            <h2>১. ভূমিকা: পারমাণবিক পরিবর্তনের দর্শন</h2>
+            <p>মানব আচরণের পরিবর্তন এবং ব্যক্তিগত উন্নয়নের ক্ষেত্রে জেমস ক্লিয়ারের <em>অ্যাটমিক হ্যাবিটস</em> গ্রন্থটি কেবল একটি নির্দেশিকা নয়, বরং এটি আচরণগত মনোবিজ্ঞান এবং জ্ঞানীয় বিজ্ঞানের একটি সমন্বিত দলিল। "অ্যাটমিক" শব্দটি এখানে দ্বৈত অর্থ বহন করে: একটি হলো ক্ষুদ্রাতিক্ষুদ্র অংশ বা একক, এবং অন্যটি হলো অসীম শক্তির উৎস। অভ্যাসের ক্ষেত্রেও এই দর্শনটি প্রযোজ্য—ক্ষুদ্র পরিবর্তন, যা আপাতদৃষ্টিতে নগণ্য মনে হতে পারে, দীর্ঘমেয়াদে অসাধারণ ফলাফল তৈরি করতে সক্ষম।</p>
+
+            <h3>১.১ আত্ম-উন্নতির চক্রবৃদ্ধি সুদ</h3>
+            <p>অর্থনীতিতে যেমন চক্রবৃদ্ধি সুদের মাধ্যমে সম্পদ জ্যামিতিক হারে বৃদ্ধি পায়, ঠিক তেমনি অভ্যাসের প্রভাবও সময়ের সাথে সাথে চক্রবৃদ্ধি হারে কাজ করে। ক্লিয়ারের উপস্থাপিত গাণিতিক মডেলটি এই ধারণাকে সুস্পষ্ট করে। যদি কোনো ব্যক্তি প্রতিদিন নিজেকে মাত্র ১ শতাংশ উন্নত করতে পারে, তবে এক বছর বা ৩৬৫ দিন পর তার উন্নতির পরিমাণ দাঁড়াবে প্রায় ৩৭.৭৮ গুণ (1.01^365 ≈ 37.78)। বিপরীতক্রমে, যদি প্রতিদিন ১ শতাংশ করে অবনতি ঘটে, তবে এক বছর পর তা প্রায় শূন্যের কোঠায় (0.99^365 ≈ 0.03) নেমে আসে।</p>
+
+            <h3>১.২ সুপ্ত সম্ভাবনার মালভূমি এবং ফেজ ট্রানজিশন</h3>
+            <p>অভ্যাস গঠনের প্রাথমিক পর্যায়ে ফলাফলের অভাব অনেককে হতাশ করে। ক্লিয়ার এই পর্যায়কে "সুপ্ত সম্ভাবনার মালভূমি" (Plateau of Latent Potential) হিসেবে অভিহিত করেছেন। বাঁশ গাছ যেমন মাটির নিচে ৫ বছর ধরে শিকড় বিস্তার করে এবং এরপর মাত্র ৬ সপ্তাহে ৯০ ফুট পর্যন্ত বৃদ্ধি পায়, মানুষের অভ্যাসও স্নায়বিক স্তরে একইভাবে ভিত্তি প্রস্তুত করে। এই "ল্যাটেন্ট" পর্যায়টি পার করা অপরিহার্য।</p>
+
+            <h2>২. আচরণের মৌলিক স্থাপত্য: লক্ষ্য বনাম সিস্টেম</h2>
+            <p>প্রথাগত সাফল্যের সংজ্ঞায় "লক্ষ্য নির্ধারণ" (Goal Setting) কে সর্বোচ্চ গুরুত্ব দেওয়া হয়। তবে ক্লিয়ার যুক্তি দেন যে, লক্ষ্য বা ফলাফল নয়, বরং সিস্টেম বা প্রক্রিয়াই সাফল্যের আসল নির্ধারক। লক্ষ্য হলো কাঙ্ক্ষিত ফলাফল, আর সিস্টেম হলো সেই ফলাফলে পৌঁছানোর প্রক্রিয়া।</p>
+            <ul>
+                <li><strong>সারভাইভারশিপ বায়াস:</strong> লক্ষ্য নির্ধারণের ক্ষেত্রে আমরা সাধারণত বিজয়ীদের দেখি এবং মনে করি তাদের লক্ষ্যই তাদের সাফল্যের কারণ। কিন্তু পরাজিতদের লক্ষ্যও একই ছিল।</li>
+                <li><strong>সুখের সীমাবদ্ধতা:</strong> লক্ষ্য-ভিত্তিক মানসিকতা সুখকে ভবিষ্যতের জন্য স্থগিত রাখে ("আমি যখন লক্ষ্য অর্জন করব, তখন সুখী হব")। সিস্টেম-ভিত্তিক মানসিকতায় প্রক্রিয়ার প্রতিটি ধাপে সন্তুষ্টি পাওয়া সম্ভব।</li>
+            </ul>
+
+            <h2>৩. অভ্যাস চক্রের ৪টি স্তম্ভ</h2>
+            <ol>
+                <li><strong>ইঙ্গিত (Cue):</strong> এটি মস্তিষ্ককে একটি নির্দিষ্ট আচরণের জন্য প্রস্তুত করে।</li>
+                <li><strong>আকাঙ্ক্ষা (Craving):</strong> এটি আচরণের মোটিভেশনাল ফোর্স। আমরা অভ্যাসটি চাই না, বরং অভ্যাসের ফলে যে অনুভূতির পরিবর্তন হবে, তা চাই।</li>
+                <li><strong>সাড়া (Response):</strong> এটি হলো মূল অভ্যাস বা কাজটি।</li>
+                <li><strong>পুরস্কার (Reward):</strong> এটি অভ্যাস চক্রের সমাপ্তি টানে এবং মস্তিষ্ককে শেখায় যে ভবিষ্যতে এই কাজটি আবার করা উচিত।</li>
+            </ol>
+
+            <h2>৪. চারটি সূত্র (The 4 Laws)</h2>
+            <h3>১ম সূত্র: একে স্পষ্ট করুন (Make It Obvious)</h3>
+            <p><strong>হ্যাবিট স্ট্যাকিং:</strong> <code>[বর্তমান অভ্যাস]-এর পর, আমি [নতুন অভ্যাস] করব।</code> উদাহরণ: "কফি খাওয়ার পর (বর্তমান), আমি এক মিনিট মেডিটেশন করব (নতুন)।"</p>
+            <p><strong>পরিবেশ ডিজাইন:</strong> পরিবেশের দৃশ্যমান ইঙ্গিত বা ভিজ্যুয়াল কিউ আচরণের সবচেয়ে বড় অনুঘটক। ভালো অভ্যাসের কিউগুলো দৃশ্যমান রাখতে হবে।</p>
+
+            <h3>২য় সূত্র: একে আকর্ষণীয় করুন (Make It Attractive)</h3>
+            <p><strong>টেম্পটেশন বান্ডলিং:</strong> একটি "প্রয়োজনীয় কাজ"-এর সাথে একটি "পছন্দের কাজ"-কে যুক্ত করা। উদাহরণ: ট্রেডমিলে দৌড়ানোর সময়ই কেবল নেটফ্লিক্স দেখা।</p>
+
+            <h3>৩য় সূত্র: একে সহজ করুন (Make It Easy)</h3>
+            <p><strong>২ মিনিটের নিয়ম:</strong> যেকোনো নতুন অভ্যাস শুরু করার সময় তা ২ মিনিটের কম সময়ে সম্পন্ন করা উচিত। "প্রতিদিন ৩০ মিনিট পড়া"র পরিবর্তে লক্ষ্য হওয়া উচিত "এক পৃষ্ঠা পড়া"। এটি একটি "গেটওয়ে হ্যাবিট" হিসেবে কাজ করে।</p>
+
+            <h3>৪র্থ সূত্র: একে সন্তোষজনক করুন (Make It Satisfying)</h3>
+            <p><strong>কার্ডিনাল রুল:</strong> "যা তাৎক্ষণিকভাবে পুরস্কৃত হয়, তা পুনরাবৃত্ত হয়।" হ্যাবিট ট্র্যাকার ব্যবহার করা অগ্রগতি দেখার এবং সন্তুষ্টি পাওয়ার একটি চমৎকার উপায়।</p>
+        </div>
+
+        <!-- DOC 3: DEEP WORK -->
+        <div id="deepwork" class="doc-container">
+            <h1 class="main-title" style="color:var(--accent-deep)">ডিপ ওয়ার্ক: একবিংশ শতাব্দীর সাফল্যের চাবিকাঠি</h1>
+            <div class="badge-row">
+                <span class="badge">Source: Cal Newport</span>
+                <span class="badge">Neuroscience</span>
+            </div>
+
+            <h2>১. সারসংক্ষেপ</h2>
+            <p>একবিংশ শতাব্দীর তথ্য ও প্রযুক্তি-নির্ভর অর্থনীতিতে 'মনোযোগ' বা 'ফোকাস' করার ক্ষমতা একটি বিরল এবং অত্যন্ত মূল্যবান সম্পদ হিসেবে আবির্ভূত হয়েছে। আধুনিক কর্মক্ষেত্র এবং সামাজিক জীবন ক্রমাগত ডিজিটাল কোলাহল দ্বারা আক্রান্ত। ক্যাল নিউপোর্টের মতে, 'ডিপ ওয়ার্ক' হলো এমন পেশাগত কার্যকলাপ যা বিক্ষিপ্ততাহীন বা মনোযোগ-বিঘ্নহীন পরিবেশে সম্পন্ন করা হয় এবং যা মানুষের জ্ঞানীয় সক্ষমতাকে তার সর্বোচ্চ সীমায় নিয়ে যায়।</p>
+
+            <h2>২. মূল তত্ত্বসমূহ: দ্য গ্রেট রিস্ট্রাকচারিং</h2>
+            <p>প্রযুক্তির দ্রুত অগ্রগতি এবং কৃত্রিম বুদ্ধিমত্তার (AI) উত্থানের ফলে শ্রমবাজার দ্বিধাবিভক্ত হয়ে পড়ছে। নতুন অর্থনীতিতে তিনটি গোষ্ঠী সবচেয়ে বেশি লাভবান হবে:</p>
+            <ol>
+                <li><strong>উচ্চ দক্ষতাসম্পন্ন কর্মী:</strong> যারা বুদ্ধিমান মেশিনের সাথে কাজ করতে পারেন।</li>
+                <li><strong>সুপারস্টার:</strong> যাদের কাজের মান বিশ্বসেরা।</li>
+                <li><strong>পুঁজির মালিক:</strong> বিনিয়োগকারীরা।</li>
+            </ol>
+
+            <h2>৩. জ্ঞানীয় ও মনস্তাত্ত্বিক ভিত্তি</h2>
+            <h3>মায়েলিনেশন ও দক্ষতার স্নায়ুবিজ্ঞান</h3>
+            <p>মানুষ যখন কোনো কঠিন কাজ বারবার গভীর মনোযোগের সাথে অনুশীলন করে, তখন মস্তিষ্কের নিউরনগুলোর সংযোগস্থলে 'মায়েলিন' (Myelin) নামক একটি চর্বিযুক্ত টিস্যু তৈরি হয়। এটি স্নায়বিক সংকেত পরিবহনের গতি ১০০ গুণ পর্যন্ত বাড়িয়ে দেয়। বিক্ষিপ্ত অবস্থায় কাজ করলে অলিগোডেন্ড্রোসাইটগুলো সঠিক সংকেত পায় না এবং মায়েলিনেশন ঘটে না।</p>
+
+            <h3>অ্যাটেনশন রেসিডু (Attention Residue)</h3>
+            <p>গবেষক সোফি লেরয় প্রমাণ করেছেন যে, মানুষ যখন কাজ A থেকে কাজ B-তে শিফট করে, তখন মনোযোগ পুরোপুরি শিফট হয় না। মনোযোগের একটি অংশ আগের কাজেই আটকে থাকে। একে 'অ্যাটেনশন রেসিডু' বলে। ঘনঘন মাল্টিটাস্কিং করলে এই রেসিডু জমতে থাকে, যা দীর্ঘমেয়াদে গভীর চিন্তার ক্ষমতা নষ্ট করে দেয়।</p>
+
+            <h2>৪. ডিপ ওয়ার্কের ৪টি নিয়ম</h2>
+            <h3>নিয়ম #১: গভীরভাবে কাজ করুন (Work Deeply)</h3>
+            <div class="table-wrap">
+                <table class="data-table">
+                    <thead>
+                        <tr>
+                            <th>দর্শন</th>
+                            <th>বিবরণ</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <td>সন্ন্যাসী (Monastic)</td>
+                            <td>বাইরের জগত থেকে সম্পূর্ণ বিচ্ছিন্ন।</td>
+                        </tr>
+                        <tr>
+                            <td>দ্বিমুখী (Bimodal)</td>
+                            <td>সময়ের একটি বড় অংশ বিচ্ছিন্ন থাকা, বাকি সময় স্বাভাবিক।</td>
+                        </tr>
+                        <tr>
+                            <td>ছান্দিক (Rhythmic)</td>
+                            <td>প্রতিদিন নির্দিষ্ট সময়ে ডিপ ওয়ার্ক করা।</td>
+                        </tr>
+                        <tr>
+                            <td>সাংবাদিক (Journalistic)</td>
+                            <td>যখনই সময় পাওয়া যায়, ডিপ ওয়ার্কে ডুব দেওয়া।</td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+
+            <h3>নিয়ম #২: একঘেয়েমিকে আলিঙ্গন করুন (Embrace Boredom)</h3>
+            <p>কাজের বাইরে ফোকাস নষ্ট করলে কাজের সময়েও ফোকাস করা সম্ভব নয়। মস্তিষ্ককে স্টিমুলেশন ছাড়া থাকার অভ্যাস করাতে হবে। নির্দিষ্ট সময় পর পর ইন্টারনেট ব্যবহারের জন্য ব্রেক নিন, এর বাইরে একঘেয়ে লাগলেও নেট ব্যবহার করবেন না।</p>
+
+            <h3>নিয়ম #৩: সোশ্যাল মিডিয়া ত্যাগ করুন</h3>
+            <p>"The Craftsman Approach" গ্রহণ করুন। একজন দক্ষ কারিগর যেমন কেবল সেই যন্ত্রপাতিই ব্যবহার করেন যা তার কাজের মান বাড়ায়, তেমনি আমাদেরও কেবল সেই ডিজিটাল টুলগুলো ব্যবহার করা উচিত যা আমাদের জীবনের মূল লক্ষ্য অর্জনে সরাসরি এবং উল্লেখযোগ্য সহায়তা করে।</p>
+
+            <h3>নিয়ম #৪: অগভীর কাজ কমান (Drain the Shallows)</h3>
+            <p>দিনের প্রতিটি মিনিটের শিডিউল করুন (Time Blocking)। বিকেল ৫:৩০ এর পর কাজ না করার "Fixed-Schedule Productivity" নীতি গ্রহণ করুন। এটি আপনাকে দিনের বেলার সময়টুকু সর্বোচ্চ ব্যবহার করতে বাধ্য করে।</p>
+        </div>
+
+        <!-- DOC 4: DAILY STOIC -->
+        <div id="stoic" class="doc-container">
+            <h1 class="main-title" style="color:var(--accent-stoic)">দ্য ডেইলি স্টোয়িক: মানসিক দুর্গ ও স্থিতিস্থাপকতা</h1>
+            <div class="badge-row">
+                <span class="badge">Source: Ryan Holiday</span>
+                <span class="badge">Philosophy</span>
+            </div>
+
+            <h2>১. নির্বাহী সারসংক্ষেপ ও তাত্ত্বিক প্রেক্ষাপট</h2>
+            <p>একবিংশ শতাব্দীর নজিরবিহীন মানসিক অস্থিরতা, ডিজিটাল আসক্তি এবং কর্মজীবনের অস্থিতিশীলতার প্রেক্ষাপটে প্রাচীন গ্রিকো-রোমান দর্শন ‘স্টয়িসিজম’ একটি অপরিহার্য বুদ্ধিবৃত্তিক হাতিয়ার হিসেবে আবির্ভূত হয়েছে। এই প্রতিবেদনের মূল লক্ষ্য হলো ‘দ্য ডেইলি স্টোয়িক’ গ্রন্থের ওপর ভিত্তি করে একটি জীবনব্যবস্থাপনা কাঠামো তৈরি করা, যা আবেগীয় বুদ্ধিমত্তা এবং মানসিক স্থিতিস্থাপকতা (Resilience) অর্জনে সহায়তা করবে。</p>
+
+            <h2>২. উপলব্ধির অনুশাসন: মানসিক স্বচ্ছতা</h2>
+            <h3>নিয়ন্ত্রণের দ্ব分িকরণ (The Dichotomy of Control)</h3>
+            <p>এপিকটেটাসের মতে, জীবনের প্রধান কাজ হলো দুটি বিষয়কে আলাদা করা: (১) যা আমাদের নিয়ন্ত্রণে আছে এবং (২) যা আমাদের নিয়ন্ত্রণে নেই।</p>
+            <ul>
+                <li><strong>নিয়ন্ত্রণে আছে:</strong> মতামত, বিশ্বাস, আকাঙ্ক্ষা, এবং প্রতিক্রিয়া।</li>
+                <li><strong>নিয়ন্ত্রণে নেই:</strong> অন্যের মতামত, খ্যাতি, সম্পদ, এবং প্রাকৃতিক ঘটনা।</li>
+            </ul>
+            <p>আমাদের মানসিক শক্তির অপচয় ঘটে যখন আমরা নিয়ন্ত্রণের বাইরের বিষয়গুলো পরিবর্তন করার ব্যর্থ চেষ্টা করি।</p>
+
+            <h2>৩. ইচ্ছাশক্তির অনুশাসন: অনিবার্যকে গ্রহণ করা</h2>
+            <h3>Premeditatio Malorum (অশুভের পূর্বচিন্তা)</h3>
+            <p>আগে থেকেই সবচেয়ে খারাপ পরিস্থিতির কথা চিন্তা করে রাখা। এটি কোনো নেতিবাচক চিন্তা নয়, বরং একটি মানসিক মহড়া। সেনেকা বলতেন, "যে ব্যক্তি আগে থেকেই বিপদের প্রস্তুতি নেয়, বিপদ তাকে চমকে দিতে পারে না।"</p>
+
+            <h3>Amor Fati (ভাগ্যবরণ)</h3>
+            <p>যা ঘটেছে তাকে শুধু মেনে নেওয়া নয়, বরং তাকে ভালোবাসা। আগুনের শিখা যেমন সবকিছুকে গ্রাস করে শক্তিতে পরিণত করে, তেমনি একজন স্টোয়িক জীবনের প্রতিটি ঘটনাকে তার জীবনের অংশ হিসেবে গ্রহণ করে।</p>
+
+            <h3>Memento Mori (মৃত্যুচিন্তা)</h3>
+            <p>মৃত্যুকে স্মরণ করা। এটি বিষণ্নতা তৈরির জন্য নয়, বরং জীবনের প্রতিটি মুহূর্তের মূল্য বোঝার জন্য। "আপনি এখনই জীবন ত্যাগ করতে পারেন"—এই চিন্তাটি আমাদের তুচ্ছ ঝগড়া, অলসতা এবং ভণ্ডামি থেকে মুক্তি দেয়।</p>
+        </div>
+
+        <!-- DOC 5: DOPAMINE DETOX -->
+        <div id="dopamine" class="doc-container">
+            <h1 class="main-title" style="color:var(--accent-dopamine)">ডোপামিন ডিটক্স: উদ্দীপনার সংকট ও সমাধান</h1>
+            <div class="badge-row">
+                <span class="badge">Source: Thibaut Meurisse</span>
+                <span class="badge">Neurochemistry</span>
+            </div>
+
+            <h2>১. ভূমিকা: আধুনিক মনস্তত্ত্বে উদ্দীপনার সংকট</h2>
+            <p>আধুনিক মানুষ প্রতিনিয়ত এক ধরণের 'অস্থিরতা' বা 'রেস্টলেসনেস'-এর মধ্য দিয়ে যাচ্ছে। এর মূলে রয়েছে মস্তিষ্কের রিওয়ার্ড সিস্টেম বা পুরস্কার ব্যবস্থার হাইজ্যাক হয়ে যাওয়া। ডোপামিন—যা মূলত টিকে থাকা এবং প্রজননের জন্য একটি বিবর্তনীয় হাতিয়ার ছিল—তা আজ আমাদের মনোযোগের শত্রু হয়ে দাঁড়িয়েছে।</p>
+
+            <h2>২. অভ্যন্তরীণ তত্ত্ব ও মডেল</h2>
+            <h3>ডোপামিন: ভুল বোঝাবুঝির শিকার</h3>
+            <p>ডোপামিন কোনো 'সুখের অণু' বা 'Pleasure Chemical' নয়। এটি মূলত 'অ্যান্টিসিপেশন' বা প্রত্যাশার নিউরোট্রান্সমিটার। এটি আমাদের কোনো কিছু পাওয়ার আনন্দ দেয় না, বরং পাওয়ার জন্য তীব্র আকাঙ্ক্ষা (Wanting) তৈরি করে।</p>
+            <h3>রিওয়ার্ড প্রেডিকশন এরর (RPE)</h3>
+            <p>যখন ফলাফল প্রত্যাশার চেয়ে ভালো হয় (যেমন: হঠাৎ একটি ভাইরাল ভিডিও দেখা), তখন ডোপামিন স্পাইক ঘটে। এটি মস্তিষ্ককে শিক্ষা দেয়: "এই কাজটি আবার করো।" সোশ্যাল মিডিয়া বা ইমেইল নোটিফিকেশনগুলো এই RPE মেকানিজমকে ব্যবহার করে আমাদের আসক্ত করে রাখে।</p>
+
+            <h2>৩. স্টিমুলেশন গ্যাপ এবং নিউরোলজিক্যাল ডাউনরেগুলেশন</h2>
+            <p>যখন আমরা উচ্চমাত্রার উদ্দীপনা (সোশ্যাল মিডিয়া, গেমস) গ্রহণ করি, তখন সাধারণ বা কম উদ্দীপনার কাজগুলো (যেমন: বই পড়া) বিরক্তিকর মনে হয়। এই অবস্থাকে 'স্টিমুলেশন গ্যাপ' বলা হয়। মস্তিষ্ক অতিরিক্ত উদ্দীপনা থেকে রক্ষা পেতে ডোপামিন রিসেপ্টরগুলোর সংখ্যা কমিয়ে দেয় (Downregulation)।</p>
+
+            <h2>৪. ডিটক্স প্রোটোকল</h2>
+            <h3>প্রোটোকল ক: ৪৮ ঘণ্টার সম্পূর্ণ ডিটক্স</h3>
+            <p>সবচেয়ে তীব্র পদ্ধতি। লক্ষ্য হলো মস্তিষ্কের ডোপামিন বেসলাইন নিচে নামিয়ে আনা।</p>
+            <ul>
+                <li><strong>বর্জনীয়:</strong> ইন্টারনেট, ফোন, সোশ্যাল মিডিয়া, ভিডিও গেমস, টিভি, মিউজিক, জাঙ্ক ফুড, সুগার।</li>
+                <li><strong>করণীয়:</strong> মেডিটেশন, জার্নালিং, হাঁটা, চিন্তা করা, সাধারণ খাবার।</li>
+            </ul>
+            <p>৪৮ ঘণ্টার এই 'সেন্সরি ডিপ্রাইভেশন' মস্তিষ্ককে তার রিসেপ্টরগুলোর সংবেদনশীলতা পুনরুদ্ধার করতে সাহায্য করে।</p>
+        </div>
+
+        <!-- DOC 6: FOCUS PROTOCOL -->
+        <div id="protocol" class="doc-container">
+            <h1 class="main-title" style="color:var(--accent-protocol)">ডিপ ফোকাস প্রোটোকল: বাংলাদেশের প্রেক্ষাপট</h1>
+            <div class="badge-row">
+                <span class="badge">Local Research</span>
+                <span class="badge">Islamic Science</span>
+            </div>
+
+            <h2>১. ভূমিকা: বাংলাদেশের শিক্ষায় জ্ঞানীয় সংকট</h2>
+            <p>বাংলাদেশের শিক্ষাব্যবস্থায়, বিশেষত ভর্তি পরীক্ষার তীব্র প্রতিযোগিতামূলক পরিবেশে শিক্ষার্থীদের মানসিক স্বাস্থ্য চরম সংকটে। এই গবেষণাপত্রটি 'ডিপ ফোকাস প্রোটোকল'-এর তাত্ত্বিক ভিত্তি এবং ব্যবহারিক প্রয়োগ নিয়ে বিশদ আলোচনা করে, যা বাংলাদেশের উষ্ণ আবহাওয়া, উচ্চ কার্বোহাইড্রেটযুক্ত খাদ্যাভ্যাস এবং ঘনবসতিপূর্ণ পরিবেশের চ্যালেঞ্জ মোকাবেলায় তৈরি।</p>
+
+            <h2>২. পরিবেশগত ও শরীরবৃত্তীয় অপ্টিমাইজেশন</h2>
+            <h3>তাপীয় চাপ ও ডিহাইড্রেশন</h3>
+            <p>বাংলাদেশের গরমে ঘামের মাধ্যমে প্রচুর পানি ও লবণ বেরিয়ে যায়। মাত্র ২% পানিশূন্যতা মনোযোগ ২০% পর্যন্ত কমিয়ে দিতে পারে। সমাধান: পিপাসা পাওয়ার আগেই পানি পান করা এবং ওযু করা।</p>
+
+            <h3>ভাত-ঘুম ও গ্লাইসেমিক ইনডেক্স</h3>
+            <p>বাঙালিদের প্রধান খাবার ভাত, যার গ্লাইসেমিক ইনডেক্স অনেক বেশি। দুপুরে পেট ভরে ভাত খাওয়ার পর রক্তে গ্লুকোজের মাত্রা দ্রুত বেড়ে যায় এবং শরীর ইনসুলিন নিঃসরণ করে তা দ্রুত কমিয়ে ফেলে। এই 'সুগার ক্র্যাশ'-এর ফলেই দুপুরে তীব্র ঘুম পায়। সমাধান: দুপুরের খাবারে ভাত কমিয়ে প্রোটিন ও সবজি বাড়ানো।</p>
+
+            <h2>৩. আধ্যাত্মিক ও স্নায়বিক সংযোগ</h2>
+            <h3>ওযু এবং ম্যামালিয়ান ডাইভ রিফ্লেক্স</h3>
+            <p>মুখে ঠান্ডা পানি দিলে 'ম্যামালিয়ান ডাইভ রিফ্লেক্স' সক্রিয় হয়। এটি ট্রাইজেমিনাল নার্ভকে উদ্দীপিত করে এবং প্যারাসিম্প্যাথেটিক নার্ভাস সিস্টেম চালু করে, যা হৃদস্পন্দন কমায় এবং শরীরকে শান্ত করে। এটি পরীক্ষার আগের টেনশন কমানোর জন্য একটি তাৎক্ষণিক 'বায়ো-হ্যাক' 。</p>
+
+            <h3>তাহাজ্জুদ: নিউরোবায়োলজির গোল্ডেন আওয়ার</h3>
+            <p>ভোর ৩:৩০ থেকে ৫:০০টা পর্যন্ত ঢাকা শহরের কোলাহল সর্বনিম্ন থাকে। এই সময়ে কর্টিসল অ্যাওয়েকেনিং রেসপন্স (CAR) মস্তিষ্ককে কঠিন বিষয় বোঝার জন্য প্রস্তুত রাখে।</p>
             
-            <!-- 
-            DOC 1: UNIFIED DASHBOARD 
-            Source: জীবন-কাঠামো সংশ্লেষণ_ একটি সমন্বিত প্রোটোকল.docx
-            -->
-            <div id="dashboard" class="document-wrapper active">
-                <h1 class="doc-title">ইউনিফাইড নলেজ সিন্থেসিস প্রোটোকল: মাল্টি-ইয়ার লাইফস্টাইল ফ্রেমওয়ার্ক</h1>
-                <div class="meta-tag-row">
-                    <span class="tag">Strategic Blueprint</span>
-                    <span class="tag">Knowledge Fusion</span>
-                    <span class="tag" style="border-color: var(--accent-protocol); color: var(--accent-protocol);">MASTER FILE</span>
-                </div>
+            <h3>কাইলুলাহ বা পাওয়ার ন্যাপ</h3>
+            <p>দুপুরে ১৫-২০ মিনিটের ন্যাপ (সুন্নত) মস্তিষ্কের অ্যাডিনোসিন ক্লিয়ার করে ক্লান্তি দূর করে এবং স্মৃতিশক্তি বাড়ায়। তবে ৩০ মিনিটের বেশি ঘুমানো যাবে না, অন্যথায় 'স্লিপ ইনার্শিয়া' তৈরি হবে।</p>
+        </div>
 
-                <blockquote>
-                    "এই প্রতিবেদনটি কোনো সাধারণ সারসংক্ষেপ বা বইয়ের পর্যালোচনা নয়; এটি একটি 'লাইফ-অপারেটিং সিস্টেম' (Life-Operating System) নির্মাণের একটি বৈজ্ঞানিক, দার্শনিক এবং কৌশলগত দলিল।"
-                </blockquote>
-
-                <h2>১. ভূমিকা (Introduction)</h2>
-                <p>আমাদের উদ্দেশ্য হলো পাঁচটি ভিন্ন ভিন্ন অথচ অত্যন্ত শক্তিশালী জ্ঞানের উৎসকে—জেমস ক্লিয়ারের <em>অ্যাটমিক হ্যাবিটস</em>, ক্যাল নিউপোর্টের <em>ডিপ ওয়ার্ক</em>, রায়ান হলিডে ও স্টিফেন হ্যান্সেলম্যানের <em>দ্য ডেইলি স্টোয়িক</em>, থিবো মউরিসের <em>ডোপামিন ডিটক্স</em>, এবং আপনার নিজের লেখা <em>ডিপ ফোকাস প্রোটোকল</em>—একত্রিত করে একটি সুসংহত, বাস্তবায়নযোগ্য এবং দীর্ঘমেয়াদী জীবনকাঠামো তৈরি করা।</p>
-                <p>আধুনিক যুগে মানুষের মনোযোগ বা অ্যাটেনশন স্প্যান আশঙ্কাজনকভাবে কমে গেছে। তথ্যের অবাধ প্রবাহ, সোশ্যাল মিডিয়ার অ্যালগরিদম এবং তাৎক্ষণিক সুখের (Instant Gratification) প্রলোভন মানুষের জ্ঞানীয় সক্ষমতাকে (Cognitive Ability) ধংস করে দিচ্ছে। এই পরিস্থিতিতে, একটি সাধারণ রুটিন যথেষ্ট নয়; প্রয়োজন একটি 'মেটা-ফ্রেমওয়ার্ক' বা মহাকাঠামো, যা নিউরোসায়েন্স, আচরণগত মনোবিজ্ঞান এবং প্রাচীন দর্শনের ভিত্তির ওপর প্রতিষ্ঠিত।</p>
-
-                <h2>পর্ব ক: উৎস-ভিত্তিক জ্ঞান মানচিত্র</h2>
-                
-                <h3>১. সোর্স আলফা: অ্যাটমিক হ্যাবিটস</h3>
-                <p><strong>মূল দর্শন:</strong> বিশাল কোনো পরিবর্তনের পরিবর্তে ক্ষুদ্র ক্ষুদ্র, ১% উন্নতির ক্রমযোজন (Compound Interest of Self-Improvement) দীর্ঘমেয়াদে অসাধারণ ফলাফল বয়ে আনে। মানুষের জীবন তার অভ্যাসের সমষ্টি।</p>
-                <ul>
-                    <li><strong>ক্ষুদ্র উন্নতির চক্রবৃদ্ধি হার:</strong> প্রতিদিন ১% উন্নতি হলে বছর শেষে তা ৩৭.৭৮ গুণ বেশি শক্তিশালী ফলাফলে পরিণত হয়।</li>
-                    <li><strong>ফলাফল বনাম পরিচয়:</strong> "আমি বই পড়তে চাই" না বলে বলা উচিত "আমি একজন পাঠক"।</li>
-                    <li><strong>হ্যাবিট লুপের সাইকোলজি:</strong> কিউ (Cue) → ক্রেভিং (Craving) → রেসপন্স (Response) → রিওয়ার্ড (Reward)।</li>
-                </ul>
-
-                <h3>২. সোর্স বিটা: ডিপ ওয়ার্ক</h3>
-                <p><strong>মূল দর্শন:</strong> একবিংশ শতাব্দীর অর্থনীতিতে, যেখানে মনোযোগ বিক্ষিপ্ত হওয়াটাই স্বাভাবিক, সেখানে একাগ্র চিত্তে কঠিন কাজ করার ক্ষমতা বা 'ডিপ ওয়ার্ক' হলো একটি সুপারপাওয়ার।</p>
-                <ul>
-                    <li><strong>ডিপ ওয়ার্ক বনাম শ্যালো ওয়ার্ক:</strong> জ্ঞানীয়ভাবে চ্যালেঞ্জিং কাজ vs লজিস্টিক্যাল কাজ।</li>
-                    <li><strong>মনোযোগের অবশিষ্টাংশ (Attention Residue):</strong> কাজ A থেকে B তে শিফট করলে মনোযোগের একটি অংশ আগের কাজে আটকে থাকে।</li>
-                </ul>
-
-                <h2>পর্ব খ: ইউনিফাইড মেটা-ফ্রেমওয়ার্ক</h2>
-                <h3>মূল জীবন দর্শন: The Monk-Warrior-Scholar Algorithm</h3>
-                <p>আপনার জীবন হবে একজন সন্ন্যাসীর মতো সুশৃঙ্খল এবং সংযত (Disciplined & Detached), একজন যোদ্ধার মতো কর্মঠ এবং অদম্য (Relentless Execution), এবং একজন পন্ডিতের মতো জ্ঞানপিপাসু ও গভীর (Deep Learner)।</p>
-
-                <h3>গাইডিং লজ (১২টি সমন্বিত সূত্র)</h3>
-                <ol>
-                    <li><strong>The Law of Bio-Rhythm:</strong> ভোর ৪টা থেকে দিন শুরু। প্রকৃতির ঘড়ি অনুযায়ী কাজ।</li>
-                    <li><strong>The Law of Essentialism:</strong> যা লক্ষ্য অর্জনে সহায়ক নয়, তা বর্জনীয়।</li>
-                    <li><strong>The Law of 1% Compounding:</strong> ধারাবাহিকতা তীব্রতার চেয়ে গুরুত্বপূর্ণ।</li>
-                    <li><strong>The Law of Dopamine Control:</strong> কঠিন কাজের পরেই কেবল পুরস্কার।</li>
-                    <li><strong>The Law of Inner Citadel:</strong> বাইরের কোলাহল যেন ভেতরের প্রশান্তি নষ্ট না করে।</li>
-                    <li><strong>The Law of Deep Work:</strong> দিনের সেরা সময়টি (৪-৬ ঘণ্টা) গভীর মনোযোগে ব্যয়।</li>
-                    <li><strong>The Law of Active Recovery:</strong> ঘুম, নামাজ, ন্যাপ বা হাঁটা—সোশ্যাল মিডিয়া নয়।</li>
-                    <li><strong>The Law of Identity:</strong> "আমি চেষ্টা করছি" নয়, "আমি একজন ডিপ ওয়ার্কার"।</li>
-                    <li><strong>The Law of Amor Fati:</strong> প্রতিটি বাধাকে উন্নতির সুযোগ হিসেবে ভালোবাসা।</li>
-                    <li><strong>The Law of Friction:</strong> খারাপ অভ্যাসের পথে বাধা সৃষ্টি করা।</li>
-                    <li><strong>The Law of Mammalian Reflex:</strong> ঠান্ডা পানি দিয়ে ওযু করে স্ট্রেস কমানো।</li>
-                    <li><strong>The Law of Memento Mori:</strong> সময় সীমিত, তাই প্রতিটি মুহূর্ত ইবাদত বা কাজে লাগানো।</li>
-                </ol>
-
-                <h3>আর্দশ দৈনিক শিডিউল (BD Context)</h3>
-                <div class="table-responsive">
-                    <table>
-                        <thead>
-                            <tr>
-                                <th>সময়</th>
-                                <th>অ্যাক্টিভিটি</th>
-                                <th>বিজ্ঞান/সূত্র</th>
-                            </tr>
-                        </thead>
-                        <tbody>
-                            <tr>
-                                <td>০৪:০০ - ০৪:৩০</td>
-                                <td>ঘুম থেকে ওঠা, ওযু, তাহাজ্জুদ ও ফজর</td>
-                                <td>Deep Focus / Cortisol CAR</td>
-                            </tr>
-                            <tr>
-                                <td>০৪:৩০ - ০৬:১৫</td>
-                                <td>ডিপ ওয়ার্ক ব্লক ১ (কঠিন বিষয়)</td>
-                                <td>Alpha Waves</td>
-                            </tr>
-                            <tr>
-                                <td>০৬:১৫ - ০৬:৩০</td>
-                                <td>বিরতি: স্ট্রেচিং, সূর্যালোক</td>
-                                <td>Huberman / Circadian</td>
-                            </tr>
-                            <tr>
-                                <td>০২:০০ - ০২:৩০</td>
-                                <td>কাইলুলাহ / পাওয়ার ন্যাপ (২০ মিনিট)</td>
-                                <td>Adenosine Clearance</td>
-                            </tr>
-                            <tr>
-                                <td>০৬:৩০ - ০৮:০০</td>
-                                <td>ডিপ ওয়ার্ক ৫ (রিভিশন)</td>
-                                <td>Active Recall</td>
-                            </tr>
-                        </tbody>
-                    </table>
-                </div>
-            </div>
-
-            <!-- 
-            DOC 2: ATOMIC HABITS
-            Source: অ্যাটমিক হ্যাবিটস_ একটি বিশ্লেষণাত্মক কাঠামো.docx
-            -->
-            <div id="atomic" class="document-wrapper">
-                <h1 class="doc-title" style="color: var(--accent-atomic)">অ্যাটমিক হ্যাবিটস: মানব আচরণের মনস্তাত্ত্বিক কাঠামো</h1>
-                <div class="meta-tag-row">
-                    <span class="tag">Behavioral Psychology</span>
-                    <span class="tag">Habit Formation</span>
-                </div>
-
-                <h2>১. ভূমিকা: পারমাণবিক পরিবর্তনের দর্শন</h2>
-                <p>মানব আচরণের পরিবর্তন এবং ব্যক্তিগত উন্নয়নের ক্ষেত্রে জেমস ক্লিয়ারের <em>অ্যাটমিক হ্যাবিটস</em> গ্রন্থটি কেবল একটি নির্দেশিকা নয়, বরং এটি আচরণগত মনোবিজ্ঞানের একটি সমন্বিত দলিল। "অ্যাটমিক" শব্দটি দ্বৈত অর্থ বহন করে: একটি হলো ক্ষুদ্রাতিক্ষুদ্র অংশ, এবং অন্যটি হলো অসীম শক্তির উৎস। অভ্যাসের ক্ষেত্রেও এটি প্রযোজ্য—ক্ষুদ্র পরিবর্তন দীর্ঘমেয়াদে অসাধারণ ফলাফল তৈরি করে।</p>
-
-                <h3>১.১ আত্ম-উন্নতির চক্রবৃদ্ধি সুদ</h3>
-                <p>যদি কোনো ব্যক্তি প্রতিদিন নিজেকে মাত্র ১ শতাংশ উন্নত করতে পারে, তবে এক বছর বা ৩৬৫ দিন পর তার উন্নতির পরিমাণ দাঁড়াবে প্রায় ৩৭.৭৮ গুণ।</p>
-                <div style="font-family: monospace; background: var(--bg-panel); padding: 1rem; border-radius: 6px; text-align: center; color: var(--accent-atomic);">
-                    1.01<sup>365</sup> ≈ 37.78 (Improvement)<br>
-                    0.99<sup>365</sup> ≈ 0.03 (Decline)
-                </div>
-
-                <h2>২. আচরণের মৌলিক স্থাপত্য</h2>
-                <p>বিজয়ী এবং পরাজিত—উভয়ের লক্ষ্য একই থাকে। তাই লক্ষ্য পার্থক্য গড়ে দেয় না, পার্থক্য গড়ে দেয় সিস্টেম। দীর্ঘস্থায়ী পরিবর্তনের জন্য সিস্টেম স্তরে সমাধান প্রয়োজন।</p>
-
-                <h2>৩. আচরণ পরিবর্তনের ৪টি সূত্র</h2>
-                
-                <h3>১ম সূত্র: একে স্পষ্ট করুন (Make It Obvious)</h3>
-                <p><strong>হ্যাবিট স্ট্যাকিং:</strong> <code>[বর্তমান অভ্যাস]-এর পর, আমি [নতুন অভ্যাস] করব।</code> উদাহরণ: "কফি খাওয়ার পর, আমি এক মিনিট মেডিটেশন করব।" এটি মস্তিষ্কের সিন্যাপটিক প্রুনিং ব্যবহার করে।</p>
-
-                <h3>২য় সূত্র: একে আকর্ষণীয় করুন (Make It Attractive)</h3>
-                <p><strong>টেম্পটেশন বান্ডলিং:</strong> একটি "প্রয়োজনীয় কাজ"-এর সাথে একটি "পছন্দের কাজ"-কে যুক্ত করা। এখানে ডোপামিনের ভূমিকা প্রধান।</p>
-
-                <h3>৩য় সূত্র: একে সহজ করুন (Make It Easy)</h3>
-                <p><strong>২ মিনিটের নিয়ম:</strong> নতুন অভ্যাস শুরু করার সময় তা ২ মিনিটের কম সময়ে সম্পন্ন করা উচিত। এটি "গেটওয়ে হ্যাবিট" হিসেবে কাজ করে।</p>
-
-                <h3>৪র্থ সূত্র: একে সন্তোষজনক করুন (Make It Satisfying)</h3>
-                <p>কার্ডিনাল রুল: "যা তাৎক্ষণিকভাবে পুরস্কৃত হয়, তা পুনরাবৃত্ত হয়।" হ্যাবিট ট্র্যাকার ব্যবহার করা সন্তুষ্টি পাওয়ার একটি চমৎকার উপায়।</p>
-            </div>
-
-            <!-- 
-            DOC 3: DEEP WORK
-            Source: Deep Work Analysis .docx
-            -->
-            <div id="deepwork" class="document-wrapper">
-                <h1 class="doc-title" style="color: var(--accent-deep)">ডিপ ওয়ার্ক: একবিংশ শতাব্দীর সুপারপাওয়ার</h1>
-                <div class="meta-tag-row">
-                    <span class="tag">Neuroscience</span>
-                    <span class="tag">Productivity</span>
-                </div>
-
-                <h2>১. সারসংক্ষেপ</h2>
-                <p>একবিংশ শতাব্দীর অর্থনীতিতে 'মনোযোগ' বা 'ফোকাস' একটি বিরল সম্পদ। ক্যাল নিউপোর্টের মতে, 'ডিপ ওয়ার্ক' হলো এমন কার্যকলাপ যা বিক্ষিপ্ততাহীন পরিবেশে সম্পন্ন করা হয় এবং যা মানুষের জ্ঞানীয় সক্ষমতাকে সর্বোচ্চ সীমায় নিয়ে যায়।</p>
-
-                <h2>২. স্নায়ুবিজ্ঞান ও মায়েলিনেশন</h2>
-                <p>মানুষ যখন কোনো কঠিন কাজ বারবার গভীর মনোযোগের সাথে অনুশীলন করে, তখন মস্তিষ্কের নিউরনগুলোর সংযোগস্থলে 'মায়েলিন' (Myelin) নামক একটি চর্বিযুক্ত টিস্যু তৈরি হয়। এটি স্নায়বিক সংকেত পরিবহনের গতি ১০০ গুণ পর্যন্ত বাড়িয়ে দেয়।</p>
-
-                <blockquote>
-                    "উৎপাদিত কাজের মান = (ব্যয়িত সময়) × (মনোযোগের তীব্রতা)"
-                </blockquote>
-
-                <h3>অ্যাটেনশন রেসিডু (Attention Residue)</h3>
-                <p>গবেষক সোফি লেরয় প্রমাণ করেছেন যে, মানুষ যখন কাজ A থেকে কাজ B-তে শিফট করে, তখন মনোযোগ পুরোপুরি শিফট হয় না। মনোযোগের একটি অংশ আগের কাজেই আটকে থাকে। ঘনঘন মাল্টিটাস্কিং করলে এই রেসিডু জমতে থাকে।</p>
-
-                <h2>৩. ডিপ ওয়ার্কের ৪টি দর্শন</h2>
-                <ul>
-                    <li><strong>সন্ন্যাসী (Monastic):</strong> বাইরের জগত থেকে সম্পূর্ণ বিচ্ছিন্ন।</li>
-                    <li><strong>দ্বিমুখী (Bimodal):</strong> কিছু সময় বিচ্ছিন্ন, কিছু সময় স্বাভাবিক।</li>
-                    <li><strong>ছান্দিক (Rhythmic):</strong> প্রতিদিন নির্দিষ্ট সময়ে (যেমন সকাল ৬-৯)।</li>
-                    <li><strong>সাংবাদিক (Journalistic):</strong> যখনই সময় পাওয়া যায়।</li>
-                </ul>
-
-                <h2>৪. নিয়মসমূহ</h2>
-                <p><strong>Work Deeply:</strong> ইচ্ছাশক্তির ওপর নির্ভর না করে রুটিন তৈরি করুন।</p>
-                <p><strong>Embrace Boredom:</strong> বোরিং সময় সহ্য করার ক্ষমতা তৈরি করুন। ফোন থেকে দূরে থাকুন।</p>
-                <p><strong>Drain the Shallows:</strong> অগভীর কাজ কমান। ৫:৩০-এর পর কাজ বন্ধ করুন।</p>
-            </div>
-
-            <!-- 
-            DOC 4: STOICISM
-            Source: Daily Stoic Framework in Bangla.docx
-            -->
-            <div id="stoic" class="document-wrapper">
-                <h1 class="doc-title" style="color: var(--accent-stoic)">দ্য ডেইলি স্টোয়িক: মানসিক দুর্গ</h1>
-                <div class="meta-tag-row">
-                    <span class="tag">Philosophy</span>
-                    <span class="tag">Resilience</span>
-                </div>
-
-                <h2>১. নিয়ন্ত্রণের দ্ব分িকরণ (Dichotomy of Control)</h2>
-                <p>এপিকটেটাসের মতে, জীবনের প্রধান কাজ হলো দুটি বিষয়কে আলাদা করা:</p>
-                <ul>
-                    <li><strong>নিয়ন্ত্রণে আছে:</strong> আমাদের মতামত, উদ্দেশ্য, আকাঙ্ক্ষা, এবং প্রতিক্রিয়া।</li>
-                    <li><strong>নিয়ন্ত্রণে নেই:</strong> অন্যের মতামত, খ্যাতি, সম্পদ, এবং প্রাকৃতিক ঘটনা।</li>
-                </ul>
-
-                <h2>২. আমোর ফাতি (Amor Fati)</h2>
-                <p>ভাগ্যকে কেবল মেনে নেওয়া নয়, বরং তাকে ভালোবাসা। আগুনের শিখা যেমন সব কিছুকে জ্বালানি বানায়, স্টোয়িকরা প্রতিটি বাধাকে উন্নতির সুযোগ হিসেবে গ্রহণ করে। "The obstacle is the way."</p>
-
-                <h2>৩. অশুভের পূর্বচিন্তা (Premeditatio Malorum)</h2>
-                <p>আগে থেকেই সবচেয়ে খারাপ পরিস্থিতির কথা চিন্তা করে রাখা। সেনেকা বলতেন, "যে ব্যক্তি আগে থেকেই বিপদের প্রস্তুতি নেয়, বিপদ তাকে চমকে দিতে পারে না।" এটি দুশ্চিন্তা কমায়।</p>
-
-                <h2>৪. মোমেন্টো মোরি (Memento Mori)</h2>
-                <p>"আপনি এখনই জীবন ত্যাগ করতে পারেন"—এই চিন্তাটি আমাদের তুচ্ছ ঝগড়া, অলসতা এবং ভণ্ডামি থেকে মুক্তি দেয়। মৃত্যু আছে বলেই জীবনের প্রতিটি মুহূর্ত মূল্যবান।</p>
-            </div>
-
-            <!-- 
-            DOC 5: DOPAMINE DETOX
-            Source: ডোপামিন ডিটক্স_ একটি বিশ্লেষণাত্মক কাঠামো.docx
-            -->
-            <div id="dopamine" class="document-wrapper">
-                <h1 class="doc-title" style="color: var(--accent-dopamine)">ডোপামিন ডিটক্স: স্টিমুলেশন কন্ট্রোল</h1>
-                <div class="meta-tag-row">
-                    <span class="tag">Neurochemistry</span>
-                    <span class="tag">Addiction</span>
-                </div>
-
-                <h2>১. ডোপামিন: ভুল বোঝাবুঝির শিকার</h2>
-                <p>ডোপামিন কোনো 'সুখের অণু' নয়, এটি 'অ্যান্টিসিপেশন' বা প্রত্যাশার নিউরোট্রান্সমিটার। এটি আমাদের কোনো কিছু পাওয়ার আনন্দ দেয় না, বরং পাওয়ার জন্য তীব্র আকাঙ্ক্ষা (Wanting) তৈরি করে।</p>
-
-                <h3>রিওয়ার্ড প্রেডিকশন এরর (RPE)</h3>
-                <p>যখন ফলাফল প্রত্যাশার চেয়ে ভালো হয় (যেমন ভাইরাল ভিডিও), তখন ডোপামিন স্পাইক করে। সোশ্যাল মিডিয়া এই মেকানিজম ব্যবহার করে আমাদের আসক্ত করে রাখে।</p>
-
-                <h2>২. স্টিমুলেশন গ্যাপ (The Stimulation Gap)</h2>
-                <p>যখন মস্তিষ্ক ক্রমাগত উচ্চমাত্রার ডোপামিন (সোশ্যাল মিডিয়া, গেমস) দ্বারা প্লাবিত হয়, তখন সাধারণ কাজগুলো (বই পড়া) বিরক্তিকর মনে হয়। মস্তিষ্ক তার রিসেপ্টরগুলো 'ডাউনরেগুলেট' করে ফেলে।</p>
-
-                <h2>৩. ডিটক্স প্রোটোকল</h2>
-                <h3>৪৮ ঘণ্টার সম্পূর্ণ ডিটক্স</h3>
-                <p><strong>বর্জনীয়:</strong> ফোন, ইন্টারনেট, মিউজিক, গেমস, সুগার।</p>
-                <p><strong>করণীয়:</strong> মেডিটেশন, জার্নালিং, হাঁটা, চিন্তা করা।</p>
-                <p>লক্ষ্য হলো ডোপামিন রিসেপ্টর আপরেগুলেট করা যাতে সাধারণ কাজেও আনন্দ পাওয়া যায়।</p>
-            </div>
-
-            <!-- 
-            DOC 6: FOCUS PROTOCOL (BD)
-            Source: বাংলা গবেষণা_ গভীর মনোযোগ প্রোটোকল.docx
-            -->
-            <div id="focus_bd" class="document-wrapper">
-                <h1 class="doc-title" style="color: var(--accent-protocol)">ডিপ ফোকাস প্রোটোকল: বাংলাদেশ প্রেক্ষাপট</h1>
-                <div class="meta-tag-row">
-                    <span class="tag">Local Research</span>
-                    <span class="tag">Islamic Lifestyle</span>
-                </div>
-
-                <h2>১. পরিবেশগত অপ্টিমাইজেশন</h2>
-                <h3>তাপীয় চাপ ও ডিহাইড্রেশন</h3>
-                <p>বাংলাদেশের গরমে ঘামের সাথে পানি ও লবণ বেরিয়ে যায়। মাত্র ২% পানিশূন্যতা মনোযোগ ২০% কমিয়ে দিতে পারে। সমাধান: প্রচুর পানি ও ডাব পান করা।</p>
-
-                <h3>ভাত-ঘুম ও গ্লাইসেমিক ইনডেক্স</h3>
-                <p>দুপুরে পেট ভরে ভাত খেলে রক্তে গ্লুকোজ বাড়ে এবং 'সুগার ক্র্যাশ' হয়। সমাধান: দুপুরে ভাত কমিয়ে প্রোটিন ও সবজি বাড়ানো।</p>
-
-                <h2>২. আধ্যাত্মিক ও স্নায়বিক সংযোগ</h2>
-                <h3>ওযু এবং ম্যামালিয়ান ডাইভ রিফ্লেক্স</h3>
-                <p>মুখে ঠান্ডা পানি দিলে 'ম্যামালিয়ান ডাইভ রিফ্লেক্স' সক্রিয় হয়। এটি ট্রাইজেমিনাল নার্ভকে উদ্দীপিত করে হৃদস্পন্দন কমায় এবং শরীরকে শান্ত করে। এটি পরীক্ষার টেনশন কমানোর বায়ো-হ্যাক।</p>
-
-                <h3>তাহাজ্জুদ: নিউরোবায়োলজির গোল্ডেন আওয়ার</h3>
-                <p>ভোর ৩:৩০ থেকে ৫:০০টা পর্যন্ত ঢাকা শহরের কোলাহল সর্বনিম্ন থাকে। এসময় 'কর্টিসল অ্যাওয়েকেনিং রেসপন্স' (CAR) মস্তিষ্ককে কঠিন বিষয় বোঝার জন্য প্রস্তুত রাখে।</p>
-
-                <h2>৩. কাইলুলাহ (Power Nap)</h2>
-                <p>দুপুরে ১৫-২০ মিনিটের ন্যাপ (সুন্নত) মস্তিষ্কের অ্যাডিনোসিন ক্লিয়ার করে সতর্কতা ৩৪% বাড়ায়। তবে ৩০ মিনিটের বেশি ঘুমানো যাবে না।</p>
-            </div>
-
-            <!-- 
-            Interactive Tools Section 
-            -->
-            <div id="tools" class="document-wrapper">
-                <h1 class="doc-title" style="color: var(--accent-atomic)">অ্যাক্টিভ টুলকিট</h1>
-                <p>তত্ত্বকে বাস্তবে রূপ দেওয়ার জন্য প্রয়োজনীয় ডিজিটাল টুলস।</p>
-
-                <div class="tools-grid">
-                    
-                    <!-- TOOL 1: FLASHCARDS -->
-                    <div class="tool-card">
-                        <div class="tool-header">
-                            <div class="tool-title">🧠 নলেজ ফ্ল্যাশকার্ড</div>
-                            <button onclick="nextCard()" style="background:var(--accent-atomic); color:black; border:none; padding:5px 10px; border-radius:4px; cursor:pointer;">Next Card</button>
-                        </div>
-                        <div class="flashcard-container" onclick="this.querySelector('.flashcard').classList.toggle('flipped')">
-                            <div class="flashcard">
-                                <div class="fc-face fc-front" id="fc-front">মায়েলিনেশন কী?</div>
-                                <div class="fc-face fc-back" id="fc-back">নিউরনের অ্যাক্সনের চারপাশে চর্বিযুক্ত স্তর যা সিগন্যাল গতি ১০০ গুণ বাড়ায়। (Source: Deep Work)</div>
-                            </div>
-                        </div>
+        <!-- SECTION 7: TOOLS -->
+        <div id="tools" class="doc-container">
+            <h1 class="main-title">টুলস ও ট্র্যাকার</h1>
+            <p>আপনার প্রোটোকল ম্যানেজ করার জন্য ইন্টারঅ্যাক্টিভ টুলস।</p>
+            
+            <div class="tool-grid">
+                <!-- Flashcards -->
+                <div class="tool-card">
+                    <h4>🧠 নলেজ ফ্ল্যাশকার্ড</h4>
+                    <div class="flashcard" onclick="flipCard()">
+                        <div id="fc-content">মায়েলিনেশন (Myelination) কী? (Click to Flip)</div>
                     </div>
-
-                    <!-- TOOL 2: DOPAMINE CHART -->
-                    <div class="tool-card">
-                        <div class="tool-header">
-                            <div class="tool-title">📉 ডোপামিন ট্র্যাকার</div>
-                        </div>
+                    <button onclick="nextCard()" style="margin-top:1rem; padding:0.5rem 1rem; cursor:pointer; background:var(--accent-atomic); border:none; border-radius:4px;">Next Card</button>
+                </div>
+                
+                <!-- Dopamine Chart -->
+                <div class="tool-card">
+                    <h4>📉 ডোপামিন ট্র্যাকার</h4>
+                    <div style="height:200px; width:100%;">
                         <canvas id="dopamineChart"></canvas>
                     </div>
-
-                    <!-- TOOL 3: BREATHING -->
-                    <div class="tool-card" style="text-align:center;">
-                        <div class="tool-header">
-                            <div class="tool-title">🧘 ফোকাস ব্রিদিং (4-7-8)</div>
-                        </div>
-                        <div class="breath-circle breath-anim"></div>
-                        <p style="margin-top:1rem; font-size:0.9rem;">স্ট্রেস কমানোর জন্য বৃত্তের সাথে শ্বাস নিন</p>
-                    </div>
-
                 </div>
             </div>
-
         </div>
+
     </main>
 
     <script>
-        // INIT ICONS
+        // ICON INIT
         lucide.createIcons();
 
-        // --- NAVIGATION LOGIC ---
-        function loadDoc(id) {
-            // Update UI
-            document.querySelectorAll('.document-wrapper').forEach(doc => doc.classList.remove('active'));
+        // MOBILE MENU
+        function toggleMenu() {
+            document.getElementById('sidebar').classList.add('open');
+            document.getElementById('overlay').classList.add('active');
+        }
+        function closeMenu() {
+            document.getElementById('sidebar').classList.remove('open');
+            document.getElementById('overlay').classList.remove('active');
+        }
+
+        // NAVIGATION
+        function loadSection(id) {
+            document.querySelectorAll('.doc-container').forEach(el => el.classList.remove('active'));
+            document.querySelectorAll('.nav-item').forEach(el => el.classList.remove('active'));
+            
             document.getElementById(id).classList.add('active');
-            
-            // Update Active Nav State
-            document.querySelectorAll('.nav-item').forEach(item => item.classList.remove('active'));
             event.currentTarget.classList.add('active');
-
-            // Scroll Top
-            document.querySelector('.content-area').scrollTop = 0;
             
-            // Update Breadcrumb
-            document.getElementById('breadcrumb').innerText = 'Home / ' + id.toUpperCase();
-
-            // Lazy Load Charts if Tools
+            if(window.innerWidth <= 768) closeMenu();
+            document.querySelector('main').scrollTop = 0;
+            
             if(id === 'tools') initCharts();
         }
 
-        // --- FLASHCARD DATA ---
-        const cards = [
-            {f: "মায়েলিনেশন (Myelination) কী?", b: "নিউরনের অ্যাক্সনের চারপাশে চর্বিযুক্ত স্তর যা সিগন্যাল গতি ১০০ গুণ বাড়ায়।"},
-            {f: "আমোর ফাতি (Amor Fati) কী?", b: "ভাগ্যকে ভালোবাসা। আগুনের মতো বাধাকে জ্বালানি হিসেবে ব্যবহার করা।"},
-            {f: "হ্যাবিট স্ট্যাকিং সূত্রটি কী?", b: "[বর্তমান অভ্যাস]-এর পর, আমি [নতুন অভ্যাস] করব।"},
-            {f: "আল্ট্রাডিয়ান রিদম কত মিনিটের?", b: "৯০-১২০ মিনিট। এরপর ২০ মিনিটের বিশ্রাম প্রয়োজন।"},
-            {f: "রিওয়ার্ড প্রেডিকশন এরর (RPE) কী?", b: "ফলাফল প্রত্যাশার চেয়ে ভালো হলে ডোপামিন স্পাইক করে। এটি আসক্তির মূল।"}
-        ];
-        let cardIdx = 0;
-
-        function nextCard() {
-            cardIdx = (cardIdx + 1) % cards.length;
-            const card = document.querySelector('.flashcard');
-            card.classList.remove('flipped');
-            
-            setTimeout(() => {
-                document.getElementById('fc-front').innerText = cards[cardIdx].f;
-                document.getElementById('fc-back').innerText = cards[cardIdx].b;
-            }, 300);
+        // PROGRESS BAR
+        function updateProgress() {
+            const main = document.querySelector('main');
+            const percent = (main.scrollTop / (main.scrollHeight - main.clientHeight)) * 100;
+            document.getElementById('progressBar').style.width = percent + '%';
         }
 
-        // --- CHART JS ---
+        // FLASHCARDS
+        const cards = [
+            {q: "মায়েলিনেশন কী?", a: "নিউরনের অ্যাক্সনের চারপাশে চর্বিযুক্ত স্তর যা সিগন্যাল গতি ১০০ গুণ বাড়ায়।"},
+            {q: "হ্যাবিট স্ট্যাকিং কী?", a: "[বর্তমান অভ্যাস]-এর পর [নতুন অভ্যাস] করা।"},
+            {q: "আমোর ফাতি কী?", a: "ভাগ্যকে ভালোবাসা এবং বাধাকে সুযোগ হিসেবে দেখা।"},
+            {q: "স্টিমুলেশন গ্যাপ কী?", a: "হাই ডোপামিন এবং লো ডোপামিন কাজের আনন্দের পার্থক্য।"}
+        ];
+        let cIdx = 0;
+        let flipped = false;
+
+        function flipCard() {
+            const el = document.getElementById('fc-content');
+            if(!flipped) el.innerText = "💡 " + cards[cIdx].a;
+            else el.innerText = "❓ " + cards[cIdx].q;
+            flipped = !flipped;
+        }
+        function nextCard() {
+            cIdx = (cIdx + 1) % cards.length;
+            flipped = false;
+            document.getElementById('fc-content').innerText = "❓ " + cards[cIdx].q;
+        }
+
+        // CHARTS
         let chartInstance = null;
         function initCharts() {
             if(chartInstance) return;
-            
             const ctx = document.getElementById('dopamineChart').getContext('2d');
             chartInstance = new Chart(ctx, {
                 type: 'bar',
                 data: {
-                    labels: ['Social Media', 'Reading', 'Gaming', 'Deep Work'],
+                    labels: ['Social Media', 'Deep Work', 'Reading', 'Gaming'],
                     datasets: [{
                         label: 'Dopamine Units',
-                        data: [100, 20, 150, 40],
-                        backgroundColor: ['#ef4444', '#10b981', '#ef4444', '#8b5cf6'],
-                        borderRadius: 4
+                        data: [150, 40, 30, 120],
+                        backgroundColor: ['#ef4444', '#8b5cf6', '#10b981', '#ef4444']
                     }]
                 },
                 options: {
                     responsive: true,
-                    plugins: { legend: { display: false } },
-                    scales: {
-                        y: { grid: { color: '#333' } },
-                        x: { grid: { display: false } }
-                    }
+                    maintainAspectRatio: false,
+                    scales: { y: { beginAtZero: true, grid: { color: '#222' } } },
+                    plugins: { legend: { display: false } }
                 }
             });
         }
